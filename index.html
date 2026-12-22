@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PocketPlay — Classic &amp; Arcade Games Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="midnight" data-view="3d">
+  <!-- Cinematic Cover Splash Intro (Hub + Every Game) -->
+  <section class="uh-splash" id="introSplash" aria-label="Cinematic Game Intro">
+    <div class="uh-splash-stage" id="uhSplashStage">
+      <div class="uh-splash-bg" id="uhSplashBg"></div>
+      <div class="uh-splash-vignette"></div>
+      <div class="uh-splash-strobe" id="uhSplashStrobe"></div>
+      <div class="uh-splash-glint" id="uhSplashGlint"></div>
+      <div class="uh-splash-hero" id="uhSplashHero">
+        <div class="uh-hero-art" id="uhHeroArt"></div>
+        <div class="uh-hero-emoji hidden" id="uhHeroEmoji">🎲</div>
+        <div class="uh-hero-kicker" id="uhHeroKicker">POCKETPLAY EDITION</div>
+        <h1 class="uh-hero-title" id="uhHeroTitle">POCKETPLAY</h1>
+      </div>
+    </div>
+
+    <canvas id="uhSplashEmbers" aria-hidden="true"></canvas>
+
+    <div class="uh-splash-intro-card" id="uhSplashIntroCard">
+      <div class="uh-splash-crest" id="uhSplashCrest">PP</div>
+      <div class="uh-splash-eyebrow" id="uhSplashEyebrow">POCKETPLAY STUDIOS</div>
+      <div class="uh-splash-presents">BUILT BY <b>NITYANT SINGHAL</b></div>
+    </div>
+
+    <div class="uh-splash-topbar">
+      <div class="uh-splash-pills" id="uhSplashPills"></div>
+      <button type="button" class="uh-splash-skip" id="btnSkipIntro">SKIP →</button>
+    </div>
+
+    <div class="uh-splash-barwrap">
+      <div class="uh-splash-meta">
+        <span id="uhSplashStatus">INITIALIZING…</span>
+        <span id="uhSplashPct">0%</span>
+      </div>
+      <div class="uh-splash-track"><span id="uhSplashFill"></span></div>
+      <div class="uh-splash-tip" id="uhSplashTip"></div>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand" id="btnHome" role="button" tabindex="0" title="Back to Game Hub">
+        <div class="brand-icon">🎲</div>
+        <div class="brand-text">
+          <h1>PocketPlay</h1>
+          <span class="device-pill" id="deviceModePill">Detecting device…</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn profile-chip" id="btnOpenProfile" title="Your Profile &amp; Rating">
+          <span>👤</span>
+          <span class="btn-label" id="headerProfileName">Profile</span>
+          <span class="elo-badge" id="headerElo">1200</span>
+        </button>
+        <button class="icon-btn" id="btnOnlineLobby" title="Play Online with Room Code">
+          <span>🌐</span>
+          <span class="btn-label">Online</span>
+        </button>
+        <button class="icon-btn" id="btnAboutCreators" title="About Nityant Singhal">
+          <span>✨</span>
+          <span class="btn-label">About</span>
+        </button>
+        <button class="icon-btn" id="btnCustomizeUI" title="Themes &amp; 2D/3D Settings">
+          <span>🎨</span>
+          <span class="btn-label">Theme</span>
+        </button>
+        <button class="icon-btn" id="btnFullscreen" title="Toggle Fullscreen">
+          <span id="fsIcon">⛶</span>
+          <span class="btn-label">Full</span>
+        </button>
+        <button class="icon-btn" id="btnSound" title="Toggle Sound">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button class="icon-btn hidden" id="btnBackHub" title="Exit to Games">
+          <span>🚪</span>
+          <span class="btn-label">Exit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hub / Home View -->
+    <main id="hubView" class="hub-view">
+      <section class="spotlight-hero">
+        <div class="spotlight-bg"></div>
+        <div class="spotlight-content">
+          <div class="hero-badge" id="heroBadge">Smart AI · Mobile &amp; Laptop · Zero Install</div>
+          <h2 class="spotlight-title">PocketPlay <span>Arcade</span></h2>
+          <p id="heroDesc" class="spotlight-desc">
+            Eight handcrafted games built by <strong>Nityant Singhal</strong>—from 3D crowd action in Ember District to grandmaster chess, tactical Ludo, and arcade classics. Play solo vs smart bots or face-to-face on one device.
+          </p>
+          <div class="spotlight-actions">
+            <button type="button" class="primary-btn spot-play" id="btnSpotPlay">🔥 Launch Mob Rush</button>
+            <button type="button" class="secondary-btn" id="btnSpotMob">♟ Play Iron Gambit</button>
+            <button type="button" class="secondary-btn" id="btnSpotAbout">About Creator</button>
+          </div>
+        </div>
+        <div class="spotlight-stats">
+          <div class="sp-stat"><strong>8</strong><span>Games</span></div>
+          <div class="sp-stat"><strong>60+</strong><span>Board Themes</span></div>
+          <div class="sp-stat"><strong>5</strong><span>AI Tiers</span></div>
+          <div class="sp-stat"><strong>2–6P</strong><span>Local Play</span></div>
+        </div>
+      </section>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Game categories">
+        <button type="button" class="filter-pill active" data-cat="all">All Games</button>
+        <button type="button" class="filter-pill" data-cat="action">3D Action</button>
+        <button type="button" class="filter-pill" data-cat="strategy">Strategy</button>
+        <button type="button" class="filter-pill" data-cat="board">Board &amp; Party</button>
+        <button type="button" class="filter-pill" data-cat="arcade">Quick Arcade</button>
+      </div>
+
+      <section class="game-grid" id="gameGrid"></section>
+
+      <footer class="hub-footer">
+        <div><strong>PocketPlay</strong> — Built by <span>Nityant Singhal</span> · <a class="footer-link" href="https://github.com/Nityant-Singhal" target="_blank" rel="noopener noreferrer">GitHub</a> · <a class="footer-link" href="https://www.instagram.com/nityant.singhal/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+        <button type="button" class="footer-link" id="btnFooterAbout">About the Creator →</button>
+      </footer>
+    </main>
+
+    <!-- Pre-Game Setup View (shown when clicking Play Now) -->
+    <main id="setupView" class="setup-view hidden">
+      <div class="setup-page-card">
+        <div class="setup-page-head">
+          <div class="setup-game-badge" id="setupPageEmoji">🎲</div>
+          <div>
+            <h2 id="setupPageTitle">Game Setup</h2>
+            <p id="setupPageSubtitle" class="stage-subtitle">Choose players, names, mode &amp; difficulty</p>
+          </div>
+          <button class="chip-btn" id="btnSetupBackHub" type="button">← Back</button>
+        </div>
+
+        <div class="setup-page-body" id="setupPageBody"></div>
+
+        <div class="setup-page-foot">
+          <button class="secondary-btn" id="btnSetupCancel" type="button">Cancel</button>
+          <button class="primary-btn start-big-btn" id="btnSetupStart" type="button">Start Match →</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Game Stage View -->
+    <main id="gameView" class="game-view hidden">
+      <div class="stage-header">
+        <div>
+          <h2 id="stageTitle">Game</h2>
+          <p id="stageSubtitle" class="stage-subtitle">Ready to play</p>
+        </div>
+        <div class="stage-controls">
+          <button class="chip-btn" id="btnGameRules" type="button">📖 Rules</button>
+          <button class="chip-btn" id="btnPauseGame" type="button">⏸ Pause</button>
+          <button class="chip-btn" id="btnGameSettings" type="button">⚙️ Setup</button>
+          <button class="chip-btn accent" id="btnRestartGame" type="button">↻ New Match</button>
+          <button class="chip-btn danger-chip" id="btnExitGame" type="button">🚪 Exit</button>
+        </div>
+      </div>
+
+      <!-- Status / Turn Bar -->
+      <div class="turn-bar" id="turnBar">
+        <span class="turn-dot" id="turnDot"></span>
+        <span id="turnText">Your turn</span>
+        <span class="bot-thinking hidden" id="botThinking">Thinking…</span>
+      </div>
+
+      <!-- Board Container -->
+      <div class="board-mount" id="boardMount"></div>
+    </main>
+  </div>
+
+  <!-- UI Customization Modal (Themes & 2D/3D) -->
+  <div class="modal-backdrop hidden" id="themeModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>🎨 Customize Appearance</h3>
+        <button class="modal-close" id="btnCloseTheme" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setup-group">
+          <label>Visual Style (2D / 3D)</label>
+          <div class="option-row">
+            <button type="button" class="opt-pill" data-viewmode="2d">📐 Flat 2D (Crisp &amp; Clean)</button>
+            <button type="button" class="opt-pill" data-viewmode="3d">🧊 Tactile 3D (Depth &amp; Shadows)</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <label>Color Theme Combination</label>
+          <div class="theme-grid" id="themeGrid"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="primary-btn" id="btnDoneTheme" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-time / Edit Account Modal (Instagram/Twitter-style Username) -->
+  <div class="modal-backdrop hidden" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>👤 Account &amp; Profile</h3>
+        <button class="modal-close" id="btnCloseProfile" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="option-row" id="authTabs">
+          <button type="button" class="opt-pill active" data-authtab="profile">Profile</button>
+          <button type="button" class="opt-pill" data-authtab="login">Log In</button>
+        </div>
+        <div id="authTabProfile" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="setup-group">
+            <label for="profileNameInput">Display Name</label>
+            <input id="profileNameInput" class="text-input" type="text" maxlength="24" placeholder="e.g. Nityant Singhal" />
+          </div>
+          <div class="setup-group">
+            <label for="profileUserInput">Username (Instagram/Twitter style)</label>
+            <input id="profileUserInput" class="text-input" type="text" maxlength="30" placeholder="e.g. nityant.plays_01" />
+            <p class="field-hint" id="profileHint">Letters, numbers, underscores &amp; dots allowed (3–30 chars).</p>
+          </div>
+        </div>
+        <div id="authTabLogin" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="setup-group">
+            <label for="loginUserInput">Username</label>
+            <input id="loginUserInput" class="text-input" type="text" maxlength="30" placeholder="@username" />
+          </div>
+          <div class="setup-group">
+            <label for="loginPassInput">Password</label>
+            <input id="loginPassInput" class="text-input" type="password" placeholder="Password" />
+          </div>
+          <p class="field-hint">Cross-device login requires connecting a free backend (Firebase Auth or Supabase Auth) — GitHub Pages alone stores data only on this device.</p>
+        </div>
+        <div class="profile-stats-box">
+          <div><span class="stat-label">Chess Rating</span><strong id="statElo">1200</strong></div>
+          <div><span class="stat-label">Wins</span><strong id="statWins">0</strong></div>
+          <div><span class="stat-label">Losses</span><strong id="statLosses">0</strong></div>
+          <div><span class="stat-label">Draws</span><strong id="statDraws">0</strong></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="primary-btn" id="btnSaveProfile" type="button">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Online Pairing / Room Code Modal -->
+  <div class="modal-backdrop hidden" id="onlineModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>🌐 Online Pairing &amp; Room Codes</h3>
+        <button class="modal-close" id="btnCloseOnline" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" style="margin-bottom:4px;">
+          Create a 6-character <strong>Room Code</strong> to share with a friend, or join theirs to pair up live via WebRTC peer-to-peer (works directly on GitHub Pages!).
+        </p>
+        <div class="online-grid">
+          <div class="online-box">
+            <h4>Create a Room</h4>
+            <p class="field-hint">Generate a code and send it to your friend.</p>
+            <div class="room-code-display" id="createdRoomCode">------</div>
+            <button class="primary-btn" id="btnCreateRoom" type="button" style="width:100%;">Generate Code</button>
+          </div>
+          <div class="online-box">
+            <h4>Join with Code</h4>
+            <p class="field-hint">Enter your friend's 6-character room code.</p>
+            <input id="joinRoomInput" class="text-input code-input" type="text" maxlength="6" placeholder="AB12CD" />
+            <button class="secondary-btn" id="btnJoinRoom" type="button" style="width:100%;">Pair &amp; Connect</button>
+          </div>
+        </div>
+        <div class="online-status" id="onlineStatus">Not connected yet. Playing offline / local.</div>
+      </div>
+      <div class="modal-foot">
+        <button class="secondary-btn" id="btnCloseOnlineFoot" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legacy Setup Modal (unused fallback) -->
+  <div class="modal-backdrop hidden" id="setupModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="setupTitle">Game Setup</h3>
+        <button class="modal-close" id="btnCloseSetup" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="setupBody"></div>
+      <div class="modal-foot">
+        <button class="secondary-btn" id="btnCancelSetup">Cancel</button>
+        <button class="primary-btn" id="btnStartConfigured">Start Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win / Result Overlay -->
+  <div class="modal-backdrop hidden" id="resultModal">
+    <div class="modal-card result-card">
+      <div class="result-trophy" id="resultEmoji">🏆</div>
+      <h3 id="resultTitle">Victory!</h3>
+      <p id="resultMessage">Congratulations!</p>
+      <div class="elo-delta hidden" id="resultEloDelta"></div>
+      <div class="modal-foot center">
+        <button class="secondary-btn" id="btnResultHub" type="button">All Games</button>
+        <button class="primary-btn" id="btnResultAgain" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Promotion Modal for Chess -->
+  <div class="modal-backdrop hidden" id="promoModal">
+    <div class="modal-card promo-card">
+      <h3>Promote Pawn</h3>
+      <p>Choose your new piece:</p>
+      <div class="promo-choices" id="promoChoices"></div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop hidden" id="rulesModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="rulesTitle">📖 How to Play</h3>
+        <button class="modal-close" id="btnCloseRules" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="rulesBody"></div>
+      <div class="modal-foot">
+        <button class="primary-btn" id="btnDoneRules" type="button">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div class="modal-backdrop hidden" id="pauseModal">
+    <div class="modal-card result-card">
+      <div class="result-trophy">⏸</div>
+      <h3>Game Paused</h3>
+      <p>Take a breather—your match and timers are held safely.</p>
+      <div class="modal-foot center">
+        <button class="secondary-btn" id="btnPauseHub" type="button">All Games</button>
+        <button class="primary-btn" id="btnResumeGame" type="button">▶ Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Exit Pill ONLY for standalone games that already have their own Pause/Rules/Menu -->
+  <div class="own-chrome-bar hidden" id="ownChromeBar">
+    <button type="button" class="own-pill" id="btnOwnExit">← Hub</button>
+    <a class="own-pill" id="btnOwnFullTab" href="#" target="_blank" rel="noopener" title="Open Fullscreen Tab">↗</a>
+  </div>
+
+  <!-- About Creator Modal -->
+  <div class="modal-backdrop hidden" id="aboutModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>✨ About PocketPlay &amp; Creator</h3>
+        <button class="modal-close" id="btnCloseAbout" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" style="font-size:14px;line-height:1.6;">
+          <strong>PocketPlay</strong> is an independent browser games studio built with zero bloat and instant play on laptop &amp; mobile—created by <strong>Nityant Singhal</strong>.
+        </p>
+        <div class="creator-grid" style="grid-template-columns:1fr;">
+          <div class="creator-card">
+            <div class="creator-badge gold">NS</div>
+            <h4>Nityant Singhal</h4>
+            <p class="creator-role">Creator of PocketPlay &amp; Mob Rush</p>
+            <p>Designed <strong>Mob Rush</strong> (Three.js 3D crowd action in Ember District with 10 species &amp; 54 challenges) and engineered the entire PocketPlay suite—customizable boards, smart non-repetitive AI, cinematic intros, and standalone HTML games for both mobile and laptop.</p>
+            <div class="social-row">
+              <a class="social-pill" href="https://github.com/Nityant-Singhal" target="_blank" rel="noopener noreferrer">💻 GitHub · Nityant-Singhal</a>
+              <a class="social-pill ig" href="https://www.instagram.com/nityant.singhal/?hl=en" target="_blank" rel="noopener noreferrer">📸 Instagram · @nityant.singhal</a>
+            </div>
+          </div>
+        </div>
+        <div class="profile-stats-box">
+          <div><span class="stat-label">Lineup</span><strong>8 Games</strong></div>
+          <div><span class="stat-label">Modes</span><strong>Solo + 2–6P</strong></div>
+          <div><span class="stat-label">Install</span><strong>None</strong></div>
+          <div><span class="stat-label">Creator</span><strong>Nityant</strong></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="primary-btn" id="btnDoneAbout" type="button">Back to Games</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Double-Confirm Exit Modal -->
+  <div class="modal-backdrop hidden" id="exitConfirmModal">
+    <div class="modal-card result-card">
+      <div class="result-trophy">🚪</div>
+      <h3 id="exitConfirmTitle">Leave this match?</h3>
+      <p id="exitConfirmMsg">Your current progress in this game will be lost.</p>
+      <div class="modal-foot center">
+        <button class="secondary-btn" id="btnCancelExit" type="button">Keep Playing</button>
+        <button class="primary-btn danger-btn" id="btnConfirmExit" type="button">Yes, Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core -->
+  <script src="js/intros.js"></script>
+  <script src="js/core.js"></script>
+  <!-- All 9 Standalone HTML Games inside games/ -->
+  <script src="js/embedded.js"></script>
+</body>
+</html>
