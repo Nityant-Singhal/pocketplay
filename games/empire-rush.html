@@ -1,0 +1,456 @@
+<!-- Copyright (c) 2026 Nityant Singhal. All Rights Reserved. Built for PocketPlay. Do not remove credits or redistribute without attribution. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Empire Rush — City Tycoon | Built by Nityant Singhal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#060a13;--panel:rgba(13,20,36,.88);--surface:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);--text:#f8fafc;--muted:#94a3b8;--gold:#fcd34d;--cyan:#6ee7b7}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(ellipse 85% 55% at 18% 10%,rgba(16,185,129,.28),transparent 60%),radial-gradient(ellipse 70% 50% at 88% 20%,rgba(234,179,8,.2),transparent 58%),#060a13;color:var(--text);overflow-x:hidden}
+button,input{font:inherit;color:inherit;border:none}button{cursor:pointer}
+.hidden{display:none!important}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:99;background:#060a13;overflow:hidden;display:grid;place-items:center;transition:opacity .5s,transform .52s}
+#splash.leaving{opacity:0;transform:scale(1.045);pointer-events:none}
+#spCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.sp-vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(4,7,14,.62) 82%,rgba(4,7,14,.94) 100%)}
+.sp-glint{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(112deg,transparent 38%,rgba(255,244,196,.04) 45%,rgba(252,211,77,.32) 50%,rgba(110,231,183,.18) 53%,transparent 60%);transform:translateX(-125%);mix-blend-mode:screen}
+#splash.reveal .sp-glint{animation:glint 1.3s ease .35s forwards}
+@keyframes glint{to{transform:translateX(125%)}}
+.sp-card{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px;transition:opacity .45s,transform .45s}
+#splash.reveal .sp-card{opacity:0;transform:scale(1.08);pointer-events:none}
+.sp-crest{width:84px;height:84px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#241c09,#0b1d17);border:2px solid var(--gold);color:var(--gold);font-size:38px;box-shadow:0 0 32px rgba(252,211,77,.35)}
+.sp-eyebrow{font-size:12px;font-weight:800;letter-spacing:.26em;color:var(--cyan);text-transform:uppercase}
+.sp-pres{font:900 clamp(22px,4.2vw,44px)/1.12 'Plus Jakarta Sans',sans-serif;letter-spacing:.2em;color:#f8fafc}.sp-pres b{color:var(--gold)}
+.sp-stage{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity .65s ease;pointer-events:none;padding:20px;text-align:center}
+#splash.reveal .sp-stage{opacity:1}
+.sp-stage h1{font:700 clamp(38px,7vw,74px)/1 'Fredoka',sans-serif;background:linear-gradient(120deg,#6ee7b7,#fcd34d,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sp-top{position:absolute;top:18px;left:20px;right:20px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sp-pills{display:flex;gap:6px;flex-wrap:wrap}
+.sp-pills span{background:rgba(11,20,34,.82);border:1px solid rgba(142,166,186,.35);color:#dbe9f4;font-size:10.5px;font-weight:800;letter-spacing:.12em;padding:5px 11px;border-radius:999px;text-transform:uppercase}
+.sp-pills span.gold{border-color:rgba(252,211,77,.55);color:var(--gold)}
+#spSkip{background:rgba(11,20,34,.9);border:1px solid rgba(142,166,186,.55);color:#e4f0f8;font-size:11.5px;font-weight:800;letter-spacing:.12em;padding:7px 15px;border-radius:999px}
+.sp-barwrap{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:min(760px,92vw);z-index:5;display:flex;flex-direction:column;gap:6px}
+.sp-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.12em}
+.sp-track{height:9px;border-radius:999px;background:rgba(9,17,28,.88);border:1px solid rgba(117,147,173,.42);overflow:hidden}
+#spFill{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .1s linear}
+.sp-tip{font-size:12.5px;color:#eef5fa;text-align:center;background:rgba(9,17,28,.8);padding:8px 14px;border-radius:10px;border:1px solid rgba(142,166,186,.22)}.sp-tip b{color:var(--gold)}
+
+/* SHELL */
+.shell{max-width:1280px;margin:0 auto;padding:10px 12px 26px;display:flex;flex-direction:column;gap:12px;min-height:100dvh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px}
+.b-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#10b981,#eab308);color:#05140d;font-size:20px}
+.brand h1{font:700 19px 'Fredoka',sans-serif;line-height:1}
+.brand small{display:block;font-size:10.5px;color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.btn{padding:7px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:700;transition:.14s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{border-color:var(--gold);background:rgba(255,255,255,.12)}
+.btn.pri{background:linear-gradient(135deg,#10b981,#eab308);color:#05140d;border:none;font-weight:800}
+.btn.dan{color:#fb7185;border-color:rgba(251,113,133,.35)}
+
+/* SETUP */
+.setup-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:16px;max-width:1100px;width:100%;margin:auto;align-items:start}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:15px;backdrop-filter:blur(12px)}
+.card h2{font:700 25px 'Fredoka',sans-serif}
+.grp label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:700}
+.pill.on{background:linear-gradient(135deg,var(--cyan),var(--gold));color:#05140d;border-color:transparent;font-weight:800}
+.names-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ninput{padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--border);font-size:12.5px;font-weight:600;outline:none}
+.ninput:focus{border-color:var(--cyan)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sbox{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--border);text-align:center}
+.sbox small{display:block;font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sbox strong{font:700 22px 'Fredoka',sans-serif;color:var(--gold);display:block;margin-top:2px}
+
+/* STAGE */
+.stage{display:grid;grid-template-columns:minmax(0,630px) 320px;gap:16px;justify-content:center;align-items:start}
+.board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);border:6px solid #1e293b;border-radius:18px;overflow:hidden;background:#dff4e4;box-shadow:0 26px 65px rgba(0,0,0,.62)}
+body.view-3d .board{box-shadow:0 16px 0 rgba(0,0,0,.5),0 28px 65px rgba(0,0,0,.72)}
+.cell{border:1px solid rgba(15,23,42,.24);background:#f4fbf6;color:#0f172a;font-size:clamp(6.5px,.95vw,9.5px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;position:relative;padding:1px;overflow:hidden;cursor:pointer;transition:filter .12s}
+.cell:hover{filter:brightness(.95)}
+.cell.mort{opacity:.5;background:#e2e8f0}
+.band{width:100%;height:22%;flex-shrink:0}
+.price{font-size:.9em;color:#334155}
+.houses{position:absolute;top:1px;left:2px;font-size:8px;letter-spacing:-1px}
+.own{position:absolute;bottom:2px;right:2px;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff}
+.toks{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.tok{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.center{grid-column:2/9;grid-row:2/9;background:linear-gradient(145deg,#dcfce7,#bbf7d0);color:#064e3b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center}
+.center h3{font:700 clamp(20px,3vw,30px) 'Fredoka',sans-serif}
+.dice-row{display:flex;gap:10px}
+.dice{width:54px;height:54px;border-radius:13px;background:#fff;color:#0f172a;font-size:30px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.crow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+
+/* Side */
+.side{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(12px)}
+.pc{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.06);border:2px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
+.pc.on{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.18)}.pc.out{opacity:.38;text-decoration:line-through}
+.pc small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.ledger{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#cbd5e1}
+.ledger div{padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.05);line-height:1.35}
+
+/* Modals */
+.modal{position:fixed;inset:0;z-index:85;background:rgba(4,7,16,.8);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.mcard{background:#0f172a;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;max-width:440px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px}
+.mcard h3{font:700 24px 'Fredoka',sans-serif}
+.mcard ul{text-align:left;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#cbd5e1;line-height:1.5}
+.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.deed-band{height:16px;border-radius:8px;margin-bottom:4px}
+.deed-rows{font-size:13px;display:flex;flex-direction:column;gap:5px;text-align:left;background:rgba(255,255,255,.05);padding:12px;border-radius:12px}
+.deed-rows div{display:flex;justify-content:space-between}
+
+@media(max-width:960px){.setup-grid,.stage{grid-template-columns:1fr;justify-items:center}.board,.side,.card{max-width:580px;width:100%}.names-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body class="view-3d">
+
+<section id="splash" aria-label="Empire Rush Intro">
+  <canvas id="spCanvas"></canvas>
+  <div class="sp-vig"></div>
+  <div class="sp-glint"></div>
+  <div class="sp-card">
+    <div class="sp-crest">🏦</div>
+    <div class="sp-eyebrow">2–6 PLAYER CITY TYCOON</div>
+    <div class="sp-pres">BUILT BY <b>NITYANT SINGHAL</b></div>
+  </div>
+  <div class="sp-stage">
+    <svg width="240" height="140" viewBox="0 0 240 140" fill="none">
+      <rect x="44" y="54" width="32" height="72" rx="4" fill="#059669" stroke="#a7f3d0" stroke-width="2"/>
+      <rect x="86" y="24" width="44" height="102" rx="5" fill="#047857" stroke="#fcd34d" stroke-width="2.5"/>
+      <rect x="140" y="42" width="36" height="84" rx="4" fill="#0d9488" stroke="#6ee7b7" stroke-width="2"/>
+      <rect x="96" y="38" width="8" height="10" fill="#fef08a"/><rect x="112" y="38" width="8" height="10" fill="#fef08a"/>
+      <rect x="96" y="58" width="8" height="10" fill="#fef08a"/><rect x="112" y="58" width="8" height="10" fill="#fef08a"/>
+      <circle cx="198" cy="48" r="22" fill="#facc15" stroke="#fef08a" stroke-width="3.5"/>
+      <text x="198" y="56" text-anchor="middle" fill="#78350f" font-size="24" font-weight="900" font-family="Fredoka,sans-serif">$</text>
+    </svg>
+    <h1>EMPIRE RUSH</h1>
+  </div>
+  <div class="sp-top">
+    <div class="sp-pills">
+      <span class="gold">2–6 PLAYERS</span>
+      <span>HOUSES &amp; HOTELS</span>
+      <span>MORTGAGE</span>
+      <span>2-DICE DOUBLES</span>
+    </div>
+    <button id="spSkip" type="button">SKIP →</button>
+  </div>
+  <div class="sp-barwrap">
+    <div class="sp-meta"><span id="spStatus" style="color:var(--cyan)">PRINTING BANKNOTES…</span><span id="spPct" style="color:var(--gold)">0%</span></div>
+    <div class="sp-track"><span id="spFill"></span></div>
+    <div class="sp-tip"><b>PRO TIP:</b> Tap any city square on the board to view its <b>Deed Card</b>, upgrade Houses, or Mortgage for quick cash!</div>
+  </div>
+</section>
+
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="b-ico">🏦</div>
+      <div><h1>Empire Rush</h1><small>City Tycoon · Pro Edition</small></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnView">🧊 3D</button>
+      <button class="btn" id="btnRules">📖 Rules</button>
+      <button class="btn" id="btnPause">⏸ Pause</button>
+      <button class="btn" id="btnSetup">⚙ Setup</button>
+      <button class="btn" id="btnFull">⛶</button>
+      <button class="btn" id="btnSnd">🔊</button>
+      <button class="btn pri" id="btnNew">↻ New</button>
+    </div>
+  </header>
+
+  <section class="setup-grid" id="setupView">
+    <div class="card">
+      <h2>Tycoon Setup</h2>
+      <div class="grp"><label>Players (2–6)</label><div class="pills" id="pcPills">
+        <button class="pill" data-v="2">2P</button><button class="pill" data-v="3">3P</button><button class="pill on" data-v="4">4P</button><button class="pill" data-v="5">5P</button><button class="pill" data-v="6">6P</button>
+      </div></div>
+      <div class="grp"><label>Mode</label><div class="pills" id="modePills">
+        <button class="pill on" data-v="bot">Vs Smart Bots</button><button class="pill" data-v="local">Same Device</button>
+      </div></div>
+      <div class="grp"><label>Starting Cash</label><div class="pills" id="cashPills">
+        <button class="pill" data-v="1000">$1000 (Fast)</button><button class="pill on" data-v="1500">$1500 (Classic)</button><button class="pill" data-v="2200">$2200 (Billionaire)</button>
+      </div></div>
+      <div class="grp"><label>Board Theme (8 Boards + Random)</label><div class="pills" id="themePills"></div></div>
+      <div class="grp"><label>Player Names</label><div class="names-grid">
+        <input class="ninput" id="nm0" value="You" maxlength="14"/>
+        <input class="ninput" id="nm1" value="Tycoon 2" maxlength="14"/>
+        <input class="ninput" id="nm2" value="Tycoon 3" maxlength="14"/>
+        <input class="ninput" id="nm3" value="Tycoon 4" maxlength="14"/>
+        <input class="ninput" id="nm4" value="Tycoon 5" maxlength="14"/>
+        <input class="ninput" id="nm5" value="Tycoon 6" maxlength="14"/>
+      </div></div>
+      <div><button class="btn pri" id="btnStart" style="padding:13px 28px;font-size:15px;">Open for Business →</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Career Vault</h2>
+      <div class="stats-grid">
+        <div class="sbox"><small>Wins</small><strong id="cvW" style="color:#4ade80">0</strong></div>
+        <div class="sbox"><small>Matches</small><strong id="cvM" style="color:#38bdf8">0</strong></div>
+        <div class="sbox"><small>Best Net Worth</small><strong id="cvN">$0</strong></div>
+        <div class="sbox"><small>Deeds Built</small><strong id="cvH">0</strong></div>
+      </div>
+      <div style="font-size:12.5px;line-height:1.55;color:#cbd5e1;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border)">
+        <strong style="color:var(--gold)">💎 Pro Features:</strong><br/>
+        • Roll <b>2 Dice</b> — doubles earn a bonus roll (3 doubles = Jail!).<br/>
+        • Click <b>any city</b> to open its <b>Deed Card</b>, build Houses (🏠) &amp; Hotels (🏨), or Mortgage for emergency cash!
+      </div>
+    </div>
+  </section>
+
+  <main class="stage hidden" id="stageView">
+    <div class="board" id="board"></div>
+    <aside class="side">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase">Net Worth Leaderboard</div>
+      <div id="pList" style="display:flex;flex-direction:column;gap:7px"></div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase">Transaction Ledger</div>
+      <div class="ledger" id="ledger"></div>
+    </aside>
+  </main>
+</div>
+
+<!-- Deed Inspector Modal -->
+<div class="modal hidden" id="deedModal"><div class="mcard">
+  <div class="deed-band" id="deedBand"></div>
+  <h3 id="deedName">City</h3>
+  <div class="deed-rows" id="deedRows"></div>
+  <div class="mrow" id="deedBtns"></div>
+</div></div>
+
+<div class="modal hidden" id="pauseModal"><div class="mcard"><h3>⏸ Paused</h3><div class="mrow"><button class="btn" id="pSetup">Setup</button><button class="btn pri" id="pResume">▶ Resume</button></div></div></div>
+<div class="modal hidden" id="rulesModal"><div class="mcard"><h3>📖 Empire Rush Guide</h3><ul>
+  <li>Roll <b>2 dice</b> to move. Rolling <b>doubles</b> earns a bonus roll (3 in a row sends you to Jail!).</li>
+  <li>Buy open cities and upgrade them with <b>Houses (🏠)</b> up to a <b>Hotel (🏨)</b> for up to 5× rent!</li>
+  <li>Tap any city tile anytime to inspect its <b>Deed Card</b>, upgrade, or <b>Mortgage / Unmortgage</b>.</li>
+  <li>Pass <b>GO</b> to collect <b>$200</b>. In Jail, pay <b>$50 bail</b> or skip 1 turn.</li>
+</ul><div class="mrow"><button class="btn pri" id="rClose">Got it!</button></div></div></div>
+<div class="modal hidden" id="resModal"><div class="mcard"><h3 id="resTitle">Tycoon Winner!</h3><p id="resMsg" style="color:#cbd5e1"></p><div class="mrow"><button class="btn" id="resSetup">Setup</button><button class="btn pri" id="resAgain">New Match</button></div></div></div>
+
+<script>
+(() => {
+  const G=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+  const COLORS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899'];
+  const STORE='er_career_v3';
+  const THEMES={
+    mint:{n:'Classic Mint',c:'linear-gradient(145deg,#dcfce7,#bbf7d0)',t:'#064e3b',b:'#1e293b'},
+    gold:{n:'Golden Estate',c:'linear-gradient(145deg,#fef3c7,#fde68a)',t:'#78350f',b:'#92400e'},
+    midnight:{n:'Midnight City',c:'linear-gradient(145deg,#1e293b,#0f172a)',t:'#e0f2fe',b:'#38bdf8'},
+    ocean:{n:'Oceanic',c:'linear-gradient(145deg,#cffafe,#bae6fd)',t:'#0c4a6e',b:'#0369a1'},
+    rose:{n:'Rose Marble',c:'linear-gradient(145deg,#ffe4e6,#fbcfe8)',t:'#831843',b:'#9f1239'},
+    emerald:{n:'Emerald Luxe',c:'linear-gradient(145deg,#a7f3d0,#6ee7b7)',t:'#022c22',b:'#065f46'},
+    timber:{n:'Warm Timber',c:'linear-gradient(145deg,#f5e6d3,#e7cfb4)',t:'#451a03',b:'#78350f'},
+    cyber:{n:'Cyber Metro',c:'linear-gradient(145deg,#312e81,#1e1b4b)',t:'#f0abfc',b:'#a855f7'}
+  };
+  const SP=[
+    {n:'GO',t:'go',b:'#16a34a'},{n:'Jaipur',t:'p',pr:100,r:24,b:'#8b5cf6'},{n:'Chance',t:'ch',b:'#f59e0b'},{n:'Pune',t:'p',pr:120,r:28,b:'#8b5cf6'},
+    {n:'Tax',t:'tx',a:100,b:'#64748b'},{n:'Rail W',t:'p',pr:180,r:40,b:'#0f172a'},{n:'Goa',t:'p',pr:140,r:32,b:'#06b6d4'},{n:'Surat',t:'p',pr:150,r:34,b:'#06b6d4'},
+    {n:'JAIL',t:'j',b:'#475569'},{n:'Kochi',t:'p',pr:160,r:36,b:'#ec4899'},{n:'Lucknow',t:'p',pr:170,r:40,b:'#ec4899'},{n:'Chest',t:'cc',b:'#3b82f6'},
+    {n:'Indore',t:'p',pr:180,r:42,b:'#f97316'},{n:'Rail N',t:'p',pr:180,r:40,b:'#0f172a'},{n:'Nagpur',t:'p',pr:200,r:46,b:'#f97316'},{n:'Bhopal',t:'p',pr:210,r:48,b:'#f97316'},
+    {n:'PARK',t:'pk',b:'#10b981'},{n:'Kolkata',t:'p',pr:220,r:52,b:'#ef4444'},{n:'Chance',t:'ch',b:'#f59e0b'},{n:'Chennai',t:'p',pr:240,r:56,b:'#ef4444'},
+    {n:'Tax',t:'tx',a:140,b:'#64748b'},{n:'Rail E',t:'p',pr:180,r:40,b:'#0f172a'},{n:'Hyd',t:'p',pr:260,r:62,b:'#eab308'},{n:'Ahmed',t:'p',pr:280,r:66,b:'#eab308'},
+    {n:'TO JAIL',t:'gj',b:'#dc2626'},{n:'Blore',t:'p',pr:300,r:74,b:'#22c55e'},{n:'Chest',t:'cc',b:'#3b82f6'},{n:'Delhi',t:'p',pr:340,r:84,b:'#2563eb'},
+    {n:'Rail S',t:'p',pr:180,r:40,b:'#0f172a'},{n:'Noida',t:'p',pr:320,r:78,b:'#22c55e'},{n:'Tax',t:'tx',a:120,b:'#64748b'},{n:'Mumbai',t:'p',pr:400,r:98,b:'#2563eb'}
+  ];
+  const CHANCE=[
+    {m:'Tech stock boom! +$150',c:150},{m:'Advance to GO (+$200)!',go:0},{m:'City renovation fine -$90',c:-90},
+    {m:'Speeding ticket -$70',c:-70},{m:'Won auction! +$120',c:120},{m:'Express trip to Mumbai!',go:31}
+  ];
+  const CHEST=[
+    {m:'Bank error in your favor +$140',c:140},{m:'Festival gift +$100',c:100},{m:'Hospital fee -$80',c:-80},
+    {m:'Tax refund +$110',c:110},{m:'Street repairs -$60',c:-60},{m:'Dividend payout +$95',c:95}
+  ];
+  const gp=i=>i<=8?{r:9,c:9-i}:i<=16?{r:9-(i-8),c:1}:i<=24?{r:1,c:1+(i-16)}:{r:1+(i-24),c:9};
+
+  let career={w:0,m:0,n:0,h:0}; try{Object.assign(career,JSON.parse(localStorage.getItem(STORE)||'{}'));}catch{}
+  const saveC=()=>{try{localStorage.setItem(STORE,JSON.stringify(career));}catch{}};
+  const updC=()=>{document.getElementById('cvW').textContent=career.w;document.getElementById('cvM').textContent=career.m;document.getElementById('cvN').textContent='$'+career.n;document.getElementById('cvH').textContent=career.h;};
+  let sound=true, ctx; const beep=(f,d=.07,t='triangle')=>{if(!sound)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.stop(ctx.currentTime+d);}catch{}};
+
+  // Splash
+  const sp=document.getElementById('splash'),spFill=document.getElementById('spFill'),spPct=document.getElementById('spPct'),spSt=document.getElementById('spStatus');
+  const spCv=document.getElementById('spCanvas'),sCtx=spCv.getContext('2d'); spCv.width=innerWidth; spCv.height=innerHeight;
+  let spDone=false,spRaf=0,spT=[];
+  const emb=Array.from({length:36},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.5,vy:.4+Math.random()*1,c:Math.random()>.45?'#fcd34d':'#6ee7b7'}));
+  const spLoop=()=>{if(spDone)return;sCtx.clearRect(0,0,spCv.width,spCv.height);for(const e of emb){e.y-=e.vy;if(e.y<-8){e.y=spCv.height+8;e.x=Math.random()*spCv.width;}sCtx.fillStyle=e.c;sCtx.globalAlpha=.55;sCtx.beginPath();sCtx.arc(e.x,e.y,e.r,0,Math.PI*2);sCtx.fill();}spRaf=requestAnimationFrame(spLoop);};spLoop();
+  const closeSp=()=>{if(spDone)return;spDone=true;spT.forEach(clearTimeout);cancelAnimationFrame(spRaf);sp.classList.add('leaving');setTimeout(()=>sp.classList.add('hidden'),480);};
+  document.getElementById('spSkip').onclick=closeSp;
+  spT.push(setTimeout(()=>{sp.classList.add('reveal');const sts=['DEEDING CITIES…','OPENING BANK VAULT…','MARKET LIVE!'],t0=performance.now();const tick=()=>{if(spDone)return;const p=Math.min(1,(performance.now()-t0)/1750);spFill.style.width=(p*100)+'%';spPct.textContent=Math.round(p*100)+'%';spSt.textContent=sts[Math.min(2,Math.floor(p*3))];if(p<1)spT.push(setTimeout(tick,45));else spT.push(setTimeout(closeSp,220));};tick();},700));
+
+  const cfg={pc:4,mode:'bot',cash:1500,theme:'mint'};
+  document.getElementById('themePills').innerHTML=`<button class="pill" data-v="random">🎲 Random</button>`+Object.entries(THEMES).map(([k,v])=>`<button class="pill ${k==='mint'?'on':''}" data-v="${k}">${v.n}</button>`).join('');
+  const bind=(id,k,n)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{cfg[k]=n?+b.dataset.v:b.dataset.v;document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.toggle('on',x===b));});
+  bind('pcPills','pc',true);bind('modePills','mode',false);bind('cashPills','cash',true);bind('themePills','theme',false);
+
+  let players=[],own={},lvl={},mort={},cur=0,busy=false,over=false,paused=false,cellEls=[],alive=0,dblStreak=0,bonusRoll=false;
+  const ledEl=document.getElementById('ledger');
+  const log=m=>{const d=document.createElement('div');d.textContent=m;ledEl.prepend(d);if(ledEl.children.length>40)ledEl.lastChild.remove();};
+  const rentAt=i=>mort[i]?0:Math.round((SP[i].r||0)*(1+(lvl[i]||0)*0.85));
+  const netWorth=p=>p.cash+Object.entries(own).filter(([,o])=>o===p.id).reduce((s,[i])=>s+(mort[i]?Math.round(SP[i].pr/2):SP[i].pr)+(lvl[i]||0)*80,0);
+
+  function openDeed(i){
+    const sp=SP[i]; if(sp.t!=='p') return;
+    const o=own[i], lv=lvl[i]||0, isM=!!mort[i], isMine=o===cur && !players[cur].bot;
+    document.getElementById('deedBand').style.background=sp.b;
+    document.getElementById('deedName').textContent=sp.n+(isM?' (Mortgaged)':'');
+    document.getElementById('deedRows').innerHTML=`
+      <div><span>Price</span><b>$${sp.pr}</b></div>
+      <div><span>Base Rent</span><b>$${sp.r}</b></div>
+      <div><span>Current Rent (Lv ${lv})</span><b style="color:#4ade80">$${rentAt(i)}</b></div>
+      <div><span>House / Hotel Upgrade</span><b>$100 (max Lv 5)</b></div>
+      <div><span>Mortgage Value</span><b>$${Math.round(sp.pr/2)}</b></div>
+      <div><span>Owner</span><b>${o===undefined?'Bank (Open)':players[o].name}</b></div>`;
+    const btns=document.getElementById('deedBtns'); btns.innerHTML='';
+    if(isMine && !over){
+      if(!isM && lv<5 && players[cur].cash>=100){
+        const b=document.createElement('button'); b.className='btn pri'; b.textContent='Build House $100';
+        b.onclick=()=>{players[cur].cash-=100;lvl[i]=lv+1;career.h++;saveC();updC();log(`🏠 ${players[cur].name} upgraded ${sp.n} to Lv ${lvl[i]}`);beep(820,.12);document.getElementById('deedModal').classList.add('hidden');render();};
+        btns.appendChild(b);
+      }
+      if(!isM && lv===0){
+        const b=document.createElement('button'); b.className='btn'; b.textContent=`Mortgage +$${Math.round(sp.pr/2)}`;
+        b.onclick=()=>{mort[i]=true;players[cur].cash+=Math.round(sp.pr/2);log(`🏦 ${players[cur].name} mortgaged ${sp.n}`);document.getElementById('deedModal').classList.add('hidden');render();};
+        btns.appendChild(b);
+      } else if(isM && players[cur].cash>=Math.round(sp.pr*0.55)){
+        const cost=Math.round(sp.pr*0.55);
+        const b=document.createElement('button'); b.className='btn pri'; b.textContent=`Unmortgage -$${cost}`;
+        b.onclick=()=>{mort[i]=false;players[cur].cash-=cost;log(`✨ ${players[cur].name} unmortgaged ${sp.n}`);document.getElementById('deedModal').classList.add('hidden');render();};
+        btns.appendChild(b);
+      }
+    }
+    const cl=document.createElement('button'); cl.className='btn'; cl.textContent='Close';
+    cl.onclick=()=>document.getElementById('deedModal').classList.add('hidden'); btns.appendChild(cl);
+    document.getElementById('deedModal').classList.remove('hidden');
+  }
+
+  function render(){
+    cellEls.forEach((el,i)=>{
+      const tk=el.querySelector('.toks'); tk.innerHTML='';
+      players.filter(p=>!p.out&&p.pos===i).forEach(p=>{const t=document.createElement('span');t.className='tok';t.style.background=p.color;tk.appendChild(t);});
+      const o=el.querySelector('.own');
+      if(own[i]!==undefined){o.classList.remove('hidden');o.style.background=players[own[i]].color;}else o.classList.add('hidden');
+      const lv=lvl[i]||0; el.querySelector('.houses').textContent=lv===5?'🏨':lv>0?'🏠'.repeat(lv):'';
+      el.classList.toggle('mort', !!mort[i]);
+    });
+    const sorted=[...players].sort((a,b)=>(a.out?-1:netWorth(b))-(b.out?-1:netWorth(a)));
+    document.getElementById('pList').innerHTML=sorted.map(p=>{
+      const cnt=Object.values(own).filter(x=>x===p.id).length;
+      return `<div class="pc ${p.id===cur&&!over?'on':''} ${p.out?'out':''}"><span style="display:flex;align-items:center;gap:7px"><i style="width:11px;height:11px;border-radius:50%;background:${p.color};display:inline-block"></i><span>${p.name} ${p.bot?'🤖':''}<small>${cnt} deeds · NW $${netWorth(p)}</small></span></span><span>$${p.cash}</span></div>`;
+    }).join('');
+  }
+  function setBtns(r,b,u,bail,e){
+    document.getElementById('mRoll').classList.toggle('hidden',!r);
+    document.getElementById('mBuy').classList.toggle('hidden',!b);
+    document.getElementById('mUp').classList.toggle('hidden',!u);
+    document.getElementById('mBail').classList.toggle('hidden',!bail);
+    document.getElementById('mEnd').classList.toggle('hidden',!e);
+  }
+  function nextTurn(){
+    const act=players.filter(p=>!p.out);
+    if(act.length<=1){
+      over=true; const w=act[0]||players[0]; const nw=netWorth(w);
+      career.m++; if(!w.bot&&w.id===0) career.w++; career.n=Math.max(career.n,nw); saveC(); updC(); beep(880,.35);
+      document.getElementById('resTitle').textContent=`👑 ${w.name} Wins!`;
+      document.getElementById('resMsg').textContent=`Final Net Worth: $${nw}`;
+      document.getElementById('resModal').classList.remove('hidden'); render(); return;
+    }
+    if(bonusRoll && !players[cur].out && !players[cur].skip){
+      bonusRoll=false;
+      setBtns(true,false,false,false,false);
+      document.getElementById('mMsg').textContent=`🎲 Doubles! ${players[cur].name} rolls again!`;
+      render(); if(players[cur].bot) setTimeout(()=>roll(alive),650); return;
+    }
+    dblStreak=0;
+    do{cur=(cur+1)%players.length;}while(players[cur].out);
+    const p=players[cur];
+    setBtns(true,false,false,p.skip&&!p.bot&&p.cash>=50,false);
+    document.getElementById('mMsg').textContent=p.skip?`${p.name} is in Jail (Pay $50 bail or Roll to skip).`:`${p.name}’s turn — roll the dice!`;
+    render(); if(p.bot && !over) setTimeout(()=>roll(alive),650);
+  }
+  function start(){
+    alive++; own={}; lvl={}; mort={}; cur=0; busy=false; over=false; paused=false; dblStreak=0; bonusRoll=false; ledEl.innerHTML='';
+    players=Array.from({length:cfg.pc},(_,i)=>({id:i,name:document.getElementById('nm'+i)?.value.trim()||(cfg.mode==='bot'?(i===0?'You':`Bot ${i}`):`Player ${i+1}`),color:COLORS[i],cash:cfg.cash,pos:0,bot:cfg.mode==='bot'&&i>0,out:false,skip:false}));
+    const keys=Object.keys(THEMES);
+    const th=THEMES[cfg.theme==='random'?keys[Math.floor(Math.random()*keys.length)]:cfg.theme]||THEMES.mint;
+    const bEl=document.getElementById('board'); bEl.innerHTML=''; bEl.style.borderColor=th.b; cellEls=[];
+    SP.forEach((sp,i)=>{
+      const g=gp(i), el=document.createElement('div'); el.className='cell'; el.style.gridRow=g.r; el.style.gridColumn=g.c;
+      el.innerHTML=`<div class="band" style="background:${sp.b}"></div><div class="houses"></div><div style="padding:0 1px;line-height:1.05">${sp.n}</div><div class="price">${sp.pr?'$'+sp.pr:(sp.a?'-$'+sp.a:'')}</div><div class="toks"></div><div class="own hidden"></div>`;
+      el.onclick=()=>openDeed(i);
+      bEl.appendChild(el); cellEls.push(el);
+    });
+    const ctr=document.createElement('div'); ctr.className='center'; ctr.style.background=th.c; ctr.style.color=th.t;
+    ctr.innerHTML=`<h3>🏦 EMPIRE RUSH</h3><div class="dice-row"><div class="dice" id="d1">🎲</div><div class="dice" id="d2">🎲</div></div><div id="mMsg" style="font-size:13px;font-weight:700;max-width:92%">Roll 2 dice to begin!</div><div class="crow"><button class="btn pri" id="mRoll">Roll Dice</button><button class="btn pri hidden" id="mBuy">Buy City</button><button class="btn pri hidden" id="mUp">Build House</button><button class="btn hidden" id="mBail">Pay $50 Bail</button><button class="btn hidden" id="mEnd">End Turn</button></div>`;
+    bEl.appendChild(ctr);
+    document.getElementById('mRoll').onclick=()=>roll(alive);
+    document.getElementById('mBuy').onclick=()=>{const p=players[cur],sp=SP[p.pos];if(p.cash>=sp.pr){p.cash-=sp.pr;own[p.pos]=p.id;lvl[p.pos]=0;log(`${p.name} bought ${sp.n} ($${sp.pr})`);beep(740,.12);}nextTurn();};
+    document.getElementById('mUp').onclick=()=>{const p=players[cur],sp=SP[p.pos];if(p.cash>=100&&(lvl[p.pos]||0)<5){p.cash-=100;lvl[p.pos]=(lvl[p.pos]||0)+1;career.h++;saveC();updC();log(`🏠 ${p.name} upgraded ${sp.n} to Lv ${lvl[p.pos]}`);beep(880,.14);}nextTurn();};
+    document.getElementById('mBail').onclick=()=>{const p=players[cur];if(p.cash>=50){p.cash-=50;p.skip=false;log(`🔓 ${p.name} paid $50 bail`);setBtns(true,false,false,false,false);render();}};
+    document.getElementById('mEnd').onclick=nextTurn;
+    document.getElementById('setupView').classList.add('hidden');
+    document.getElementById('stageView').classList.remove('hidden');
+    document.getElementById('resModal').classList.add('hidden');
+    log(`New match started ($${cfg.cash} cash, ${cfg.pc} players).`); render();
+  }
+  function roll(runId){
+    if(over||paused||busy||runId!==alive) return;
+    const p=players[cur];
+    if(p.skip){
+      if(p.bot && p.cash>=120){p.cash-=50;p.skip=false;log(`🔓 ${p.name} paid $50 bail`);}
+      else{p.skip=false;log(`${p.name} served Jail turn.`);nextTurn();return;}
+    }
+    busy=true;
+    const a=1+Math.floor(Math.random()*6), b=1+Math.floor(Math.random()*6), d=a+b, isDbl=a===b;
+    document.getElementById('d1').textContent=G[a]; document.getElementById('d2').textContent=G[b]; beep(420,.08);
+    if(isDbl){dblStreak++;if(dblStreak>=3){p.pos=8;p.skip=true;bonusRoll=false;dblStreak=0;log(`🚨 ${p.name} rolled 3 doubles — sent to JAIL!`);busy=false;render();if(p.bot)setTimeout(nextTurn,750);else setBtns(false,false,false,false,true);return;}bonusRoll=true;}else{bonusRoll=false;dblStreak=0;}
+    const old=p.pos; p.pos=(p.pos+d)%32;
+    if(p.pos<old){p.cash+=200;log(`💵 ${p.name} passed GO (+$200)`);beep(680,.1);}
+    const sp=SP[p.pos]; let msg=`${p.name} rolled ${a}+${b}=${d} → ${sp.n}`;
+    if(sp.t==='tx'){p.cash-=sp.a;msg+=` (paid $${sp.a})`;log(msg);}
+    else if(sp.t==='ch'||sp.t==='cc'){
+      const deck=sp.t==='ch'?CHANCE:CHEST, card=deck[Math.floor(Math.random()*deck.length)];
+      if(card.go!==undefined){p.pos=card.go;if(card.go===0)p.cash+=200;}else p.cash+=card.c;
+      msg+=` · ${card.m}`; log(`${p.name}: ${card.m}`);
+    }
+    else if(sp.t==='gj'){p.pos=8;p.skip=true;bonusRoll=false;msg=`${p.name} sent to JAIL!`;log(msg);beep(200,.2,'sawtooth');}
+    else if(sp.t==='p'){
+      const o=own[p.pos];
+      if(o===undefined){
+        if(p.bot){if(p.cash>=sp.pr+80){p.cash-=sp.pr;own[p.pos]=p.id;lvl[p.pos]=0;log(`${p.name} bought ${sp.n}`);}}
+        else if(p.cash>=sp.pr){document.getElementById('mMsg').textContent=`${msg} — Buy for $${sp.pr}?`;setBtns(false,true,false,false,true);document.getElementById('mBuy').textContent=`Buy $${sp.pr}`;busy=false;render();return;}
+      } else if(o===p.id && !mort[p.pos] && (lvl[p.pos]||0)<5){
+        if(p.bot){if(p.cash>=220){p.cash-=100;lvl[p.pos]=(lvl[p.pos]||0)+1;log(`🏠 ${p.name} upgraded ${sp.n}`);}}
+        else if(p.cash>=100){document.getElementById('mMsg').textContent=`${msg} — Build House/Hotel ($100)?`;setBtns(false,false,true,false,true);busy=false;render();return;}
+      } else if(o!==p.id && !players[o].out){
+        const rent=rentAt(p.pos); if(rent>0){p.cash-=rent;players[o].cash+=rent;msg+=` (paid $${rent} rent to ${players[o].name})`;log(msg);beep(240,.14,'sawtooth');}
+      }
+    }
+    if(p.cash<0){p.out=true;Object.keys(own).forEach(k=>{if(own[k]===p.id){delete own[k];delete lvl[k];delete mort[k];}});log(`💥 ${p.name} went BANKRUPT!`);}
+    document.getElementById('mMsg').textContent=msg; busy=false; render();
+    if(p.bot){setTimeout(()=>{if(runId===alive&&!over)nextTurn();},750);}
+    else setBtns(false,false,false,false,true);
+  }
+  document.getElementById('btnStart').onclick=start;
+  document.getElementById('btnNew').onclick=start;
+  document.getElementById('resAgain').onclick=start;
+  document.getElementById('resSetup').onclick=()=>{alive++;document.getElementById('resModal').classList.add('hidden');document.getElementById('stageView').classList.add('hidden');document.getElementById('setupView').classList.remove('hidden');};
+  document.getElementById('btnSetup').onclick=()=>{alive++;document.getElementById('stageView').classList.add('hidden');document.getElementById('setupView').classList.remove('hidden');};
+  document.getElementById('btnPause').onclick=()=>{paused=true;document.getElementById('pauseModal').classList.remove('hidden');};
+  document.getElementById('pResume').onclick=()=>{paused=false;document.getElementById('pauseModal').classList.add('hidden');};
+  document.getElementById('pSetup').onclick=()=>{alive++;paused=false;document.getElementById('pauseModal').classList.add('hidden');document.getElementById('stageView').classList.add('hidden');document.getElementById('setupView').classList.remove('hidden');};
+  document.getElementById('btnRules').onclick=()=>document.getElementById('rulesModal').classList.remove('hidden');
+  document.getElementById('rClose').onclick=()=>document.getElementById('rulesModal').classList.add('hidden');
+  document.getElementById('btnSnd').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊':'🔇';};
+  document.getElementById('btnView').onclick=e=>{const is3=document.body.classList.toggle('view-3d');e.target.textContent=is3?'🧊 3D':'📐 2D';};
+  document.getElementById('btnFull').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();};
+  updC();
+})();
+</script>
+</body>
+</html>

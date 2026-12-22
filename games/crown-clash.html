@@ -1,0 +1,512 @@
+<!-- Copyright (c) 2026 Nityant Singhal. All Rights Reserved. Built for PocketPlay. Do not remove credits or redistribute without attribution. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Crown Clash — Tactical Ludo | Built by Nityant Singhal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#060a13;--panel:rgba(13,20,36,.88);--surface:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.12);--text:#f8fafc;--muted:#94a3b8;
+  --gold:#fde047;--cyan:#38bdf8;--c-r:#e11d48;--c-g:#16a34a;--c-b:#0ea5e9;--c-y:#eab308;
+  --ld-frame:#1f2937;--ld-track:#fffdf7;--ld-line:#cbd5e1;--ld-pat:none;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(ellipse 85% 55% at 15% 10%,rgba(14,165,233,.28),transparent 60%),radial-gradient(ellipse 70% 50% at 88% 20%,rgba(225,29,72,.22),transparent 58%),#060a13;color:var(--text);overflow-x:hidden}
+button,input{font:inherit;color:inherit;border:none}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* ==================== CINEMATIC SPLASH ==================== */
+#splash{position:fixed;inset:0;z-index:99;background:#060a13;overflow:hidden;display:grid;place-items:center;transition:opacity .5s,transform .52s}
+#splash.leaving{opacity:0;transform:scale(1.045);pointer-events:none}
+#spCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.sp-vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(4,7,14,.62) 82%,rgba(4,7,14,.94) 100%)}
+.sp-glint{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(112deg,transparent 38%,rgba(255,244,196,.04) 45%,rgba(253,224,71,.3) 50%,rgba(56,189,248,.18) 53%,transparent 60%);transform:translateX(-125%);mix-blend-mode:screen}
+#splash.reveal .sp-glint{animation:glint 1.3s ease .35s forwards}
+@keyframes glint{to{transform:translateX(125%)}}
+.sp-card{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px;transition:opacity .45s,transform .45s}
+#splash.reveal .sp-card{opacity:0;transform:scale(1.08);pointer-events:none}
+.sp-crest{width:84px;height:84px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#241c09,#101826);border:2px solid var(--gold);color:var(--gold);font-size:38px;box-shadow:0 0 32px rgba(253,224,71,.35)}
+.sp-eyebrow{font-size:12px;font-weight:800;letter-spacing:.26em;color:var(--cyan);text-transform:uppercase}
+.sp-pres{font:900 clamp(22px,4.2vw,44px)/1.12 'Plus Jakarta Sans',sans-serif;letter-spacing:.2em;color:#f8fafc}
+.sp-pres b{color:var(--gold)}
+.sp-stage{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity .65s ease;pointer-events:none;padding:20px;text-align:center}
+#splash.reveal .sp-stage{opacity:1}
+.sp-stage h1{font:700 clamp(38px,7vw,74px)/1 'Fredoka',sans-serif;letter-spacing:.05em;background:linear-gradient(120deg,#38bdf8,#fde047,#fb7185);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sp-top{position:absolute;top:18px;left:20px;right:20px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sp-pills{display:flex;gap:6px;flex-wrap:wrap}
+.sp-pills span{background:rgba(11,20,34,.82);border:1px solid rgba(142,166,186,.35);color:#dbe9f4;font-size:10.5px;font-weight:800;letter-spacing:.12em;padding:5px 11px;border-radius:999px;text-transform:uppercase}
+.sp-pills span.gold{border-color:rgba(253,224,71,.55);color:var(--gold)}
+#spSkip{background:rgba(11,20,34,.9);border:1px solid rgba(142,166,186,.55);color:#e4f0f8;font-size:11.5px;font-weight:800;letter-spacing:.12em;padding:7px 15px;border-radius:999px}
+#spSkip:hover{border-color:var(--gold);color:var(--gold)}
+.sp-barwrap{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:min(760px,92vw);z-index:5;display:flex;flex-direction:column;gap:6px}
+.sp-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.12em}
+.sp-track{height:9px;border-radius:999px;background:rgba(9,17,28,.88);border:1px solid rgba(117,147,173,.42);overflow:hidden}
+#spFill{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .1s linear}
+.sp-tip{font-size:12.5px;color:#eef5fa;text-align:center;background:rgba(9,17,28,.8);padding:8px 14px;border-radius:10px;border:1px solid rgba(142,166,186,.22)}
+.sp-tip b{color:var(--gold)}
+
+/* ==================== SHELL ==================== */
+.shell{max-width:1260px;margin:0 auto;padding:10px 12px 26px;display:flex;flex-direction:column;gap:12px;min-height:100dvh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px}
+.b-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#0ea5e9,#facc15);color:#0f172a;font-size:20px}
+.brand h1{font:700 19px 'Fredoka',sans-serif;line-height:1}
+.brand small{display:block;font-size:10.5px;color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.btn{padding:7px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:700;transition:.14s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{border-color:var(--gold);background:rgba(255,255,255,.12)}
+.btn.pri{background:linear-gradient(135deg,#0ea5e9,#facc15);color:#060b14;border:none;font-weight:800}
+
+/* ==================== SETUP ==================== */
+.setup-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:16px;max-width:1100px;width:100%;margin:auto;align-items:start}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:15px;backdrop-filter:blur(12px)}
+.card h2{font:700 25px 'Fredoka',sans-serif}
+.grp label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:700;transition:.14s}
+.pill.on{background:linear-gradient(135deg,var(--cyan),var(--gold));color:#060b14;border-color:transparent;font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--surface);border:2px solid var(--border);font-size:12px;font-weight:700}
+.chip.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+.chip i{width:13px;height:13px;border-radius:50%;display:inline-block;border:1.5px solid #fff}
+.names-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ninput{padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--border);font-size:13px;font-weight:600;outline:none}
+.ninput:focus{border-color:var(--cyan)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sbox{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--border);text-align:center}
+.sbox small{display:block;font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sbox strong{font:700 24px 'Fredoka',sans-serif;color:var(--gold);display:block;margin-top:2px}
+
+/* ==================== STAGE ==================== */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.arena{display:flex;flex-direction:column;align-items:center;gap:10px}
+.drow{width:100%;max-width:576px;display:flex;justify-content:space-between;gap:10px}
+.dock{display:flex;align-items:center;gap:9px;padding:7px 12px;border-radius:14px;background:var(--panel);border:2px solid var(--border);opacity:.5;min-width:158px;transition:.2s}
+.dock.on{opacity:1;border-color:var(--gold);box-shadow:0 0 20px rgba(253,224,71,.35)}
+.dock.empty{visibility:hidden}
+.dice{width:44px;height:44px;border-radius:11px;background:#fff;color:#0f172a;font-size:28px;display:grid;place-items:center;border:2px solid #cbd5e1;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.dock.on .dice{animation:diceGlow .75s infinite alternate}
+@keyframes diceGlow{to{transform:scale(1.09);box-shadow:0 0 16px #fde047}}
+.bwrap{position:relative;width:100%;max-width:576px;aspect-ratio:1;border:7px solid var(--ld-frame);border-radius:20px;overflow:hidden;background:var(--ld-track);box-shadow:0 26px 65px rgba(0,0,0,.62)}
+body.view-3d .bwrap{box-shadow:0 16px 0 rgba(0,0,0,.55),0 28px 65px rgba(0,0,0,.72)}
+.bwrap::after{content:'';position:absolute;inset:0;background-image:var(--ld-pat);opacity:.22;pointer-events:none;z-index:2;mix-blend-mode:multiply}
+.bwrap.pat-diamonds{--ld-pat:repeating-linear-gradient(45deg,rgba(15,23,42,.3) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(15,23,42,.22) 0 2px,transparent 2px 14px)}
+.bwrap.pat-dots{--ld-pat:radial-gradient(rgba(15,23,42,.36) 1.5px,transparent 1.5px)}.bwrap.pat-dots::after{background-size:14px 14px}
+.bwrap.pat-chevrons{--ld-pat:repeating-linear-gradient(135deg,rgba(15,23,42,.24) 0 3px,transparent 3px 12px)}
+.bwrap.pat-grid{--ld-pat:linear-gradient(rgba(15,23,42,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.2) 1px,transparent 1px)}.bwrap.pat-grid::after{background-size:16px 16px}
+.grid{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);width:100%;height:100%}
+.cell{border:1px solid var(--ld-line);background:var(--ld-track);display:grid;place-items:center;font-size:clamp(8px,1.5vw,12px);color:#475569;font-weight:800;position:relative}
+.cell.r{background:var(--c-r);color:#fff}.cell.g{background:var(--c-g);color:#fff}.cell.b{background:var(--c-b);color:#fff}.cell.y{background:var(--c-y);color:#0f172a}
+.cell.star::after{content:'☆';font-size:1.2em;color:rgba(15,23,42,.58)}
+.cell.pwr::after{content:'⚡';font-size:1.1em}
+.yard{position:absolute;width:40%;height:40%;display:grid;place-items:center;z-index:3;padding:6.5%}
+.yard.r{top:0;left:0;background:var(--c-r)}.yard.g{top:0;right:0;background:var(--c-g)}.yard.b{bottom:0;left:0;background:var(--c-b)}.yard.y{bottom:0;right:0;background:var(--c-y)}
+.y-in{width:100%;height:100%;background:#fff;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:14%;padding:14%;box-shadow:inset 0 2px 10px rgba(0,0,0,.2)}
+.pad{border-radius:50%;box-shadow:inset 0 3px 5px rgba(0,0,0,.24)}
+.ylbl{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:clamp(9px,1.4vw,12px);font-weight:800;color:#fff;text-shadow:0 1px 4px #000}
+.center-tri{position:absolute;top:40%;left:40%;width:20%;height:20%;z-index:3;background:conic-gradient(from -45deg,var(--c-g) 0 90deg,var(--c-y) 90deg 180deg,var(--c-b) 180deg 270deg,var(--c-r) 270deg 360deg);display:grid;place-items:center;font-size:clamp(18px,3vw,28px);box-shadow:inset 0 0 14px rgba(0,0,0,.38)}
+.tokL{position:absolute;inset:0;z-index:6;pointer-events:none}
+.goti{position:absolute;width:5.5%;aspect-ratio:1;border-radius:50% 50% 50% 0;transform:translate(-50%,-68%) rotate(-45deg);background:linear-gradient(135deg,#fff,#e2e8f0);border:2px solid #0f172a;box-shadow:-2px 4px 8px rgba(0,0,0,.48);display:grid;place-items:center;pointer-events:auto;cursor:pointer;transition:left .2s ease,top .2s ease}
+.goti::after{content:'';width:58%;height:58%;border-radius:50%;background:var(--gc,#0ea5e9);border:1.5px solid #fff}
+.goti.mv{animation:gb .52s infinite alternate;box-shadow:0 0 0 4px #fff,0 0 18px #facc15;z-index:12}
+@keyframes gb{to{transform:translate(-50%,-90%) rotate(-45deg) scale(1.2)}}
+
+/* Side panel */
+.side{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:15px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(12px)}
+.turn-lbl{font-weight:800;font-size:14px;color:var(--gold)}
+.prog{display:flex;flex-direction:column;gap:8px}
+.prow{font-size:12px;font-weight:700}
+.pbar{height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:3px}
+.pbar span{display:block;height:100%;transition:width .25s}
+.mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;font-size:11.5px}
+.mini-stats div{padding:7px;border-radius:10px;background:rgba(255,255,255,.05);text-align:center}
+.mini-stats b{display:block;font:700 18px 'Fredoka',sans-serif;color:var(--cyan)}
+.log{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;font-size:12px;color:#cbd5e1}
+.log div{padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.06);line-height:1.35}
+
+/* Modals */
+.modal{position:fixed;inset:0;z-index:85;background:rgba(4,7,16,.8);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.mcard{background:#0f172a;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;max-width:450px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px}
+.mcard h3{font:700 24px 'Fredoka',sans-serif}
+.mcard ul{text-align:left;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#cbd5e1;line-height:1.5}
+.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+@media(max-width:920px){
+  .setup-grid,.stage{grid-template-columns:1fr}
+  .side{max-width:576px;width:100%;margin:auto}
+}
+</style>
+</head>
+<body class="view-3d">
+
+<section id="splash" aria-label="Crown Clash Intro">
+  <canvas id="spCanvas"></canvas>
+  <div class="sp-vig"></div>
+  <div class="sp-glint"></div>
+  <div class="sp-card">
+    <div class="sp-crest">👑</div>
+    <div class="sp-eyebrow">TACTICAL LUDO ARENA</div>
+    <div class="sp-pres">BUILT BY <b>NITYANT SINGHAL</b></div>
+  </div>
+  <div class="sp-stage">
+    <svg width="210" height="170" viewBox="0 0 210 170" fill="none">
+      <rect x="25" y="10" width="160" height="150" rx="20" fill="#f8fafc" stroke="#1e293b" stroke-width="5"/>
+      <rect x="33" y="18" width="60" height="60" rx="10" fill="#e11d48"/>
+      <rect x="117" y="18" width="60" height="60" rx="10" fill="#16a34a"/>
+      <rect x="33" y="92" width="60" height="60" rx="10" fill="#0ea5e9"/>
+      <rect x="117" y="92" width="60" height="60" rx="10" fill="#eab308"/>
+      <rect x="44" y="29" width="38" height="38" rx="7" fill="#fff"/>
+      <rect x="128" y="29" width="38" height="38" rx="7" fill="#fff"/>
+      <rect x="44" y="103" width="38" height="38" rx="7" fill="#fff"/>
+      <rect x="128" y="103" width="38" height="38" rx="7" fill="#fff"/>
+      <circle cx="105" cy="85" r="18" fill="#fde047" stroke="#78350f" stroke-width="3"/>
+      <path d="M97 90L99 78L105 84L111 78L113 90Z" fill="#78350f"/>
+    </svg>
+    <h1>CROWN CLASH</h1>
+  </div>
+  <div class="sp-top">
+    <div class="sp-pills">
+      <span class="gold">10 GOTI COLORS</span>
+      <span>8 BOARDS</span>
+      <span>5 PATTERNS</span>
+      <span>POWER LUDO</span>
+    </div>
+    <button id="spSkip" type="button">SKIP →</button>
+  </div>
+  <div class="sp-barwrap">
+    <div class="sp-meta"><span id="spStatus" style="color:var(--cyan)">SETTING UP YARDS…</span><span id="spPct" style="color:var(--gold)">0%</span></div>
+    <div class="sp-track"><span id="spFill"></span></div>
+    <div class="sp-tip"><b>PRO TIP:</b> Try <b>Power Ludo</b> mode to trigger ⚡ tiles for Shields, Boosts, and Bonus Rolls!</div>
+  </div>
+</section>
+
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="b-ico">👑</div>
+      <div><h1>Crown Clash</h1><small>Tactical Ludo · Pro Edition</small></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnView">🧊 3D</button>
+      <button class="btn" id="btnAuto">⚡ Auto: Off</button>
+      <button class="btn" id="btnRules">📖 Rules</button>
+      <button class="btn" id="btnPause">⏸ Pause</button>
+      <button class="btn" id="btnSetup">⚙ Setup</button>
+      <button class="btn" id="btnFull">⛶</button>
+      <button class="btn" id="btnSnd">🔊</button>
+      <button class="btn pri" id="btnNew">↻ New</button>
+    </div>
+  </header>
+
+  <section class="setup-grid" id="setupView">
+    <div class="card">
+      <h2>Match Setup</h2>
+      <div class="grp"><label>Players (2–4)</label><div class="pills" id="pcPills">
+        <button class="pill" data-v="2">2 Players</button><button class="pill" data-v="3">3 Players</button><button class="pill on" data-v="4">4 Players</button>
+      </div></div>
+      <div class="grp"><label>Mode &amp; Bot Speed</label><div class="pills" id="modePills">
+        <button class="pill on" data-v="bot">Vs Tactical Bots</button><button class="pill" data-v="local">Same Device</button>
+      </div></div>
+      <div class="grp"><label>Rules Preset</label><div class="pills" id="rulePills">
+        <button class="pill on" data-v="classic">Classic</button>
+        <button class="pill" data-v="sprint">Quick Sprint (1 Out)</button>
+        <button class="pill" data-v="power">⚡ Power Ludo</button>
+      </div></div>
+      <div class="grp"><label>Bot Difficulty (5 Tiers)</label><div class="pills" id="diffPills">
+        <button class="pill" data-v="very_easy">Very Easy</button><button class="pill" data-v="easy">Easy</button>
+        <button class="pill on" data-v="medium">Medium</button><button class="pill" data-v="hard">Hard</button><button class="pill" data-v="very_hard">Very Hard</button>
+      </div></div>
+      <div class="grp"><label>Your Goti Color (10 Colors · Bottom-Left Seat!)</label><div class="pills" id="colPills"></div></div>
+      <div class="grp"><label>Board Theme (8 Boards + Random)</label><div class="pills" id="boardPills"></div></div>
+      <div class="grp"><label>Board Pattern</label><div class="pills" id="patPills"></div></div>
+      <div class="grp"><label>Player Names</label><div class="names-grid" id="namesBox">
+        <input class="ninput" id="nm0" value="You" maxlength="16"/>
+        <input class="ninput" id="nm1" value="Rival 1" maxlength="16"/>
+        <input class="ninput" id="nm2" value="Rival 2" maxlength="16"/>
+        <input class="ninput" id="nm3" value="Rival 3" maxlength="16"/>
+      </div></div>
+      <div><button class="btn pri" id="btnStart" style="padding:13px 28px;font-size:15px;">Start Match →</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Career Records</h2>
+      <div class="stats-grid">
+        <div class="sbox"><small>Wins</small><strong id="csW" style="color:#4ade80">0</strong></div>
+        <div class="sbox"><small>Matches</small><strong id="csM" style="color:#38bdf8">0</strong></div>
+        <div class="sbox"><small>Captures</small><strong id="csC" style="color:#fb7185">0</strong></div>
+        <div class="sbox"><small>Sixes</small><strong id="csS">0</strong></div>
+      </div>
+      <div class="grp"><label>Bot Speed</label><div class="pills" id="spdPills">
+        <button class="pill on" data-v="1">Normal</button><button class="pill" data-v="0.55">Fast</button><button class="pill" data-v="0.25">Turbo</button>
+      </div></div>
+      <div style="font-size:12.5px;line-height:1.55;color:#cbd5e1;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border)">
+        <strong style="color:var(--gold)">⚡ Power Ludo Tiles:</strong><br/>
+        Landing on lightning tiles grants a random boost: <b>+3 Spaces</b>, <b>Bonus Roll</b>, or <b>+2 Jump</b>!
+      </div>
+    </div>
+  </section>
+
+  <main class="stage hidden" id="stageView">
+    <div class="arena">
+      <div class="drow" id="topRow"></div>
+      <div class="bwrap pat-diamonds" id="bWrap">
+        <div class="grid" id="grid"></div>
+        <div id="yards"></div>
+        <div class="center-tri">👑</div>
+        <div class="tokL" id="tokL"></div>
+      </div>
+      <div class="drow" id="botRow"></div>
+    </div>
+    <aside class="side">
+      <div class="turn-lbl" id="turnTxt">Your Turn!</div>
+      <div class="prog" id="prog"></div>
+      <div class="mini-stats">
+        <div><b id="msCap">0</b>Captures</div>
+        <div><b id="msSix">0</b>Sixes</div>
+        <div><b id="msPwr">0</b>Powerups</div>
+        <div><b id="msTurn">0</b>Turns</div>
+      </div>
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase">Live Match Feed</div>
+      <div class="log" id="log"></div>
+    </aside>
+  </main>
+</div>
+
+<div class="modal hidden" id="pauseModal"><div class="mcard"><h3>⏸ Game Paused</h3><p style="color:#94a3b8">Turn order and timers are safely held.</p><div class="mrow"><button class="btn" id="pSetup">Setup</button><button class="btn pri" id="pResume">▶ Resume</button></div></div></div>
+<div class="modal hidden" id="rulesModal"><div class="mcard"><h3>📖 Crown Clash Guide</h3><ul>
+  <li>Roll a <b>6</b> to bring a goti out (in <b>Quick Sprint</b>, 1 goti starts on the board!).</li>
+  <li>Safe stars (<b>☆</b>) protect gotis from capture.</li>
+  <li>Capturing a rival or rolling a <b>6</b> awards a <b>bonus turn</b>. Triple-6 in a row passes your turn in Classic!</li>
+  <li>In <b>Power Ludo</b>, ⚡ tiles grant +3 boost, +2 hop, or a bonus roll.</li>
+  <li>First player to bring all 4 gotis to the center <b>👑</b> wins!</li>
+</ul><div class="mrow"><button class="btn pri" id="rClose">Got it!</button></div></div></div>
+<div class="modal hidden" id="resModal"><div class="mcard"><h3 id="resTitle">Victory!</h3><p id="resMsg" style="color:#cbd5e1"></p><div class="mrow"><button class="btn" id="resSetup">Setup</button><button class="btn pri" id="resAgain">Play Again</button></div></div></div>
+
+<script>
+(() => {
+  const G = ['','⚀','⚁','⚂','⚃','⚄','⚅'];
+  const STORE = 'cc_career_v3';
+  const PAL = [
+    {id:'blue',n:'Royal Blue',h:'#0ea5e9'},{id:'red',n:'Crimson',h:'#e11d48'},{id:'green',n:'Emerald',h:'#16a34a'},
+    {id:'yellow',n:'Gold',h:'#eab308'},{id:'purple',n:'Amethyst',h:'#9333ea'},{id:'orange',n:'Coral',h:'#f97316'},
+    {id:'pink',n:'Hot Pink',h:'#ec4899'},{id:'teal',n:'Teal',h:'#0d9488'},{id:'indigo',n:'Indigo',h:'#4f46e5'},{id:'lime',n:'Lime',h:'#65a30d'}
+  ];
+  const BOARDS = {
+    cream:{n:'Classic Cream',f:'#1f2937',t:'#fffdf7',l:'#d6d3d1'},gold:{n:'Royal Gold',f:'#78350f',t:'#fefce8',l:'#eab308'},
+    slate:{n:'Midnight Slate',f:'#020617',t:'#f1f5f9',l:'#94a3b8'},wood:{n:'Warm Wood',f:'#451a03',t:'#f5e6d3',l:'#c29b73'},
+    mint:{n:'Mint Garden',f:'#064e3b',t:'#f0fdf4',l:'#86efac'},sunset:{n:'Sunset Velvet',f:'#4c1d95',t:'#fff7ed',l:'#fdba74'},
+    arctic:{n:'Arctic Frost',f:'#0c4a6e',t:'#f0f9ff',l:'#7dd3fc'},candy:{n:'Candy Pop',f:'#831843',t:'#fdf2f8',l:'#f9a8d4'}
+  };
+  const PATS = {none:'Smooth',diamonds:'Diamonds',dots:'Polka Dots',chevrons:'Chevrons',grid:'Woven Grid'};
+  const TRACK = [[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+  const SAFE = new Set([0,8,13,21,26,34,39,47]);
+  const PWR = new Set([4,16,29,42]);
+  const SEATS = {
+    b:{s:39,hp:[[13,7],[12,7],[11,7],[10,7],[9,7]],g:[7.6,7],y:[[10.6,1.6],[10.6,3.4],[12.4,1.6],[12.4,3.4]],def:'#0ea5e9'},
+    r:{s:0, hp:[[7,1],[7,2],[7,3],[7,4],[7,5]],g:[7,6.4],y:[[1.6,1.6],[1.6,3.4],[3.4,1.6],[3.4,3.4]],def:'#e11d48'},
+    g:{s:13,hp:[[1,7],[2,7],[3,7],[4,7],[5,7]],g:[6.4,7],y:[[1.6,10.6],[1.6,12.4],[3.4,10.6],[3.4,12.4]],def:'#16a34a'},
+    y:{s:26,hp:[[7,13],[7,12],[7,11],[7,10],[7,9]],g:[7,7.6],y:[[10.6,10.6],[10.6,12.4],[12.4,10.6],[12.4,12.4]],def:'#eab308'}
+  };
+
+  let career = { w:0, m:0, c:0, s:0 };
+  try { Object.assign(career, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch {}
+  const saveC = () => { try { localStorage.setItem(STORE, JSON.stringify(career)); } catch {} };
+  const updCareer = () => {
+    document.getElementById('csW').textContent = career.w;
+    document.getElementById('csM').textContent = career.m;
+    document.getElementById('csC').textContent = career.c;
+    document.getElementById('csS').textContent = career.s;
+  };
+
+  let sound = true, autoRoll = false, ctx;
+  const beep = (f,d=.07,t='triangle',v=.07) => { if(!sound)return; try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.stop(ctx.currentTime+d);}catch{} };
+  const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+  // Splash
+  const sp=document.getElementById('splash'),spFill=document.getElementById('spFill'),spPct=document.getElementById('spPct'),spSt=document.getElementById('spStatus');
+  const spCv=document.getElementById('spCanvas'),sCtx=spCv.getContext('2d'); spCv.width=innerWidth; spCv.height=innerHeight;
+  let spDone=false,spRaf=0,spT=[];
+  const emb=Array.from({length:36},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.5,vy:.4+Math.random()*1,c:Math.random()>.45?'#fde047':'#38bdf8'}));
+  const spLoop=()=>{if(spDone)return;sCtx.clearRect(0,0,spCv.width,spCv.height);for(const e of emb){e.y-=e.vy;if(e.y<-8){e.y=spCv.height+8;e.x=Math.random()*spCv.width;}sCtx.fillStyle=e.c;sCtx.globalAlpha=.55;sCtx.beginPath();sCtx.arc(e.x,e.y,e.r,0,Math.PI*2);sCtx.fill();}spRaf=requestAnimationFrame(spLoop);}; spLoop();
+  const closeSp=()=>{if(spDone)return;spDone=true;spT.forEach(clearTimeout);cancelAnimationFrame(spRaf);sp.classList.add('leaving');setTimeout(()=>sp.classList.add('hidden'),480);};
+  document.getElementById('spSkip').onclick=closeSp;
+  spT.push(setTimeout(()=>{sp.classList.add('reveal');const sts=['PAINTING BOARDS…','WAKING TACTICAL BOTS…','READY FOR CLASH'],t0=performance.now();const tick=()=>{if(spDone)return;const p=Math.min(1,(performance.now()-t0)/1750);spFill.style.width=(p*100)+'%';spPct.textContent=Math.round(p*100)+'%';spSt.textContent=sts[Math.min(2,Math.floor(p*3))];if(p<1)spT.push(setTimeout(tick,45));else spT.push(setTimeout(closeSp,220));};tick();},700));
+
+  const cfg={pc:4,mode:'bot',rule:'classic',diff:'medium',col:'blue',board:'cream',pat:'diamonds',spd:1};
+  document.getElementById('colPills').innerHTML=PAL.map(c=>`<button class="chip ${c.id==='blue'?'on':''}" data-v="${c.id}"><i style="background:${c.h}"></i>${c.n}</button>`).join('');
+  document.getElementById('boardPills').innerHTML=`<button class="pill" data-v="random">🎲 Random</button>`+Object.entries(BOARDS).map(([k,v])=>`<button class="pill ${k==='cream'?'on':''}" data-v="${k}">${v.n}</button>`).join('');
+  document.getElementById('patPills').innerHTML=`<button class="pill" data-v="random">🎲 Random</button>`+Object.entries(PATS).map(([k,v])=>`<button class="pill ${k==='diamonds'?'on':''}" data-v="${k}">${v}</button>`).join('');
+  const bind=(id,k,n)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{cfg[k]=n?+b.dataset.v:b.dataset.v;document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.toggle('on',x===b));});
+  bind('pcPills','pc',true);bind('modePills','mode',false);bind('rulePills','rule',false);bind('diffPills','diff',false);bind('colPills','col',false);bind('boardPills','board',false);bind('patPills','pat',false);bind('spdPills','spd',true);
+
+  let players=[],cur=0,dice=null,awaiting=false,busy=false,over=false,paused=false,mov=[],nodes=[],docks={},alive=0,sixStreak=0,ms={};
+  const logEl=document.getElementById('log');
+  const addLog=m=>{const d=document.createElement('div');d.textContent=m;logEl.prepend(d);if(logEl.children.length>35)logEl.lastChild.remove();};
+  const tCoord=(sk,st,ti)=>{const S=SEATS[sk];if(st===-1)return S.y[ti];if(st<=50)return TRACK[(S.s+st)%52];if(st<=55)return S.hp[st-51];return S.g;};
+  const pct=([r,c])=>({x:((c+.5)/15)*100,y:((r+.5)/15)*100});
+  const updMS=()=>{document.getElementById('msCap').textContent=ms.cap;document.getElementById('msSix').textContent=ms.six;document.getElementById('msPwr').textContent=ms.pwr;document.getElementById('msTurn').textContent=ms.turn;};
+
+  function renderTokens(){
+    players.forEach((p,pi)=>p.tok.forEach((st,ti)=>{
+      const q=pct(tCoord(p.sk,st,ti)), el=nodes[pi][ti];
+      el.style.left=q.x+'%'; el.style.top=q.y+'%';
+      el.classList.toggle('mv', pi===cur && awaiting && !p.bot && mov.includes(ti));
+    }));
+    document.getElementById('prog').innerHTML=players.map(p=>{
+      const done=p.tok.filter(x=>x===56).length;
+      const total=Math.round(p.tok.reduce((a,x)=>a+(x===-1?0:x),0)/(4*56)*100);
+      return `<div class="prow"><div style="display:flex;justify-content:space-between"><span>${p.name}</span><span>${done}/4 👑 · ${total}%</span></div><div class="pbar"><span style="width:${total}%;background:${p.color}"></span></div></div>`;
+    }).join('');
+  }
+  function updTurn(){
+    Object.values(docks).forEach(d=>d.classList.remove('on'));
+    if(!over && docks[players[cur].sk]) docks[players[cur].sk].classList.add('on');
+    document.getElementById('turnTxt').textContent=over?'Match Complete!':`${players[cur].name}’s Turn${awaiting?' — Tap a bouncing goti!':''}`;
+  }
+  function start(){
+    alive++; const runId=alive;
+    const uc=PAL.find(c=>c.id===cfg.col)||PAL[0];
+    const oth=PAL.filter(c=>c.id!==uc.id);
+    const sks=cfg.pc===2?['b','g']:cfg.pc===3?['b','r','g']:['b','r','g','y'];
+    const rCols=[oth.find(x=>x.id==='red')||oth[0],oth.find(x=>x.id==='green')||oth[1],oth.find(x=>x.id==='yellow')||oth[2]];
+    players=sks.map((sk,i)=>({
+      sk,
+      name:(document.getElementById('nm'+i)?.value.trim()||(cfg.mode==='bot'?(i===0?'You':`Bot ${i}`):`Player ${i+1}`)),
+      color:i===0?uc.h:rCols[i-1].h,
+      bot:cfg.mode==='bot'&&i>0,
+      tok:cfg.rule==='sprint'?[0,-1,-1,-1]:[-1,-1,-1,-1]
+    }));
+
+    const bKeys=Object.keys(BOARDS), pKeys=Object.keys(PATS);
+    const th=BOARDS[cfg.board==='random'?bKeys[Math.floor(Math.random()*bKeys.length)]:cfg.board]||BOARDS.cream;
+    const pk=cfg.pat==='random'?pKeys[Math.floor(Math.random()*pKeys.length)]:cfg.pat;
+    const bw=document.getElementById('bWrap'); bw.className=`bwrap pat-${pk}`;
+    bw.style.setProperty('--ld-frame',th.f);bw.style.setProperty('--ld-track',th.t);bw.style.setProperty('--ld-line',th.l);
+    ['r','g','b','y'].forEach(sk=>{const pl=players.find(x=>x.sk===sk);bw.style.setProperty(`--c-${sk}`,pl?pl.color:SEATS[sk].def);});
+
+    const gEl=document.getElementById('grid'); gEl.innerHTML='';
+    const tMap=new Map(); TRACK.forEach(([r,c],i)=>tMap.set(r+','+c,i));
+    const hMap=new Map(); Object.entries(SEATS).forEach(([sk,v])=>v.hp.forEach(([r,c])=>hMap.set(r+','+c,sk)));
+    for(let r=0;r<15;r++)for(let c=0;c<15;c++){
+      const el=document.createElement('div'); el.className='cell'; const k=r+','+c;
+      if(hMap.has(k)) el.classList.add(hMap.get(k));
+      else if(tMap.has(k)){
+        const ti=tMap.get(k);
+        if(SAFE.has(ti)) el.classList.add('star');
+        else if(cfg.rule==='power' && PWR.has(ti)) el.classList.add('pwr');
+        if(ti===0)el.classList.add('r');if(ti===13)el.classList.add('g');if(ti===26)el.classList.add('y');if(ti===39)el.classList.add('b');
+      }
+      gEl.appendChild(el);
+    }
+    const yBox=document.getElementById('yards'); yBox.innerHTML='';
+    ['r','g','b','y'].forEach(sk=>{
+      const pl=players.find(x=>x.sk===sk), col=pl?pl.color:SEATS[sk].def;
+      const y=document.createElement('div'); y.className=`yard ${sk}`;
+      y.innerHTML=`<div class="y-in">${'<span class="pad" style="background:'+col+'"></span>'.repeat(4)}</div>${pl?`<div class="ylbl">${pl.name}</div>`:''}`;
+      yBox.appendChild(y);
+    });
+    const tokL=document.getElementById('tokL'); tokL.innerHTML='';
+    nodes=players.map((p,pi)=>p.tok.map((_,ti)=>{
+      const g=document.createElement('div'); g.className='goti'; g.style.setProperty('--gc',p.color);
+      g.onclick=()=>{if(runId!==alive||over||paused||busy||!awaiting||pi!==cur||p.bot)return;if(mov.includes(ti))execMove(ti,runId);};
+      tokL.appendChild(g); return g;
+    }));
+    const topR=document.getElementById('topRow'),botR=document.getElementById('botRow'); topR.innerHTML=''; botR.innerHTML=''; docks={};
+    ['r','g','b','y'].forEach(sk=>{
+      const pi=players.findIndex(x=>x.sk===sk), d=document.createElement('div');
+      if(pi===-1) d.className='dock empty';
+      else { const p=players[pi]; d.className='dock'; d.innerHTML=`<button class="dice">🎲</button><div><div style="font-size:12.5px;font-weight:800">${p.name} ${p.bot?'🤖':''}</div><div style="font-size:11px;color:#94a3b8">Tap to roll</div></div>`; d.querySelector('.dice').onclick=()=>{if(!p.bot&&pi===cur&&!awaiting)roll(runId);}; docks[sk]=d; }
+      (sk==='r'||sk==='g'?topR:botR).appendChild(d);
+    });
+    cur=0;dice=null;awaiting=false;busy=false;over=false;paused=false;mov=[];sixStreak=0;ms={cap:0,six:0,pwr:0,turn:0};updMS();logEl.innerHTML='';
+    addLog(`Match started · ${th.n} (${PATS[pk]}) · ${cfg.rule.toUpperCase()}.`);
+    document.getElementById('setupView').classList.add('hidden');
+    document.getElementById('stageView').classList.remove('hidden');
+    document.getElementById('resModal').classList.add('hidden');
+    renderTokens(); updTurn();
+    if(autoRoll && !players[0].bot) setTimeout(()=>roll(runId),450);
+  }
+  const getMovable=(p,d)=>{const o=[];p.tok.forEach((st,i)=>{if(st===-1&&d===6)o.push(i);else if(st>=0&&st+d<=56)o.push(i);});return o;};
+  async function roll(runId){
+    if(busy||over||paused||awaiting||runId!==alive)return;
+    busy=true; ms.turn++; updMS();
+    const p=players[cur], btn=docks[p.sk].querySelector('.dice');
+    for(let k=0;k<6;k++){dice=1+Math.floor(Math.random()*6);btn.textContent=G[dice];beep(260+Math.random()*260,.04);await sleep(45*cfg.spd);if(runId!==alive)return;}
+    if(dice===6){ms.six++;sixStreak++;career.s++;saveC();updMS();updCareer();}else sixStreak=0;
+    if(cfg.rule==='classic' && sixStreak>=3){
+      addLog(`⚠️ ${p.name} rolled three 6s — turn forfeited!`); sixStreak=0; await sleep(420*cfg.spd);
+      cur=(cur+1)%players.length; busy=false; updTurn(); if(players[cur].bot||autoRoll) setTimeout(()=>roll(runId),420*cfg.spd); return;
+    }
+    mov=getMovable(p,dice);
+    if(!mov.length){addLog(`${p.name} rolled ${dice} — no moves.`);await sleep(360*cfg.spd);if(dice!==6){cur=(cur+1)%players.length;sixStreak=0;}busy=false;updTurn();if(players[cur].bot||autoRoll)setTimeout(()=>roll(runId),420*cfg.spd);return;}
+    awaiting=true; busy=false; renderTokens(); updTurn();
+    if(p.bot){
+      await sleep(360*cfg.spd);
+      const sc=mov.map(ti=>{
+        const st=p.tok[ti], nx=st===-1?0:st+dice; let s=nx;
+        if(st===-1)s+=120; if(nx===56)s+=190;
+        if(nx<=50){
+          const idx=(SEATS[p.sk].s+nx)%52;
+          if(SAFE.has(idx))s+=35;
+          if(cfg.rule==='power'&&PWR.has(idx))s+=45;
+          players.forEach((o,oi)=>{if(oi!==cur)o.tok.forEach(os=>{if(os>=0&&os<=50&&(SEATS[o.sk].s+os)%52===idx&&!SAFE.has(idx))s+=230;});});
+        }
+        return {ti,s};
+      }).sort((a,b)=>b.s-a.s);
+      const pool=cfg.diff==='very_easy'?sc:cfg.diff==='easy'?sc.slice(0,Math.min(3,sc.length)):[sc[0]];
+      execMove(pool[Math.floor(Math.random()*pool.length)].ti,runId);
+    } else if(mov.length===1){await sleep(200);execMove(mov[0],runId);}
+  }
+  async function execMove(ti,runId){
+    if(runId!==alive||over)return;
+    awaiting=false; busy=true; const p=players[cur]; let bonus=dice===6;
+    if(p.tok[ti]===-1){p.tok[ti]=0;addLog(`${p.name} brought a goti out!`);beep(540,.1);}
+    else{
+      for(let s=0;s<dice;s++){p.tok[ti]++;renderTokens();beep(390,.05);await sleep(110*cfg.spd);if(runId!==alive)return;}
+      let st=p.tok[ti];
+      if(st<=50 && cfg.rule==='power' && PWR.has((SEATS[p.sk].s+st)%52)){
+        ms.pwr++; updMS();
+        const r=Math.random();
+        if(r<0.45){bonus=true;addLog(`⚡ ${p.name} hit a Power Tile — Bonus Roll!`);}
+        else{const boost=r<0.75?2:3;p.tok[ti]=Math.min(55,p.tok[ti]+boost);addLog(`⚡ ${p.name} surged +${boost} spaces!`);}
+        st=p.tok[ti]; beep(780,.15); renderTokens();
+      }
+      if(st===56){bonus=true;addLog(`👑 ${p.name} reached HOME!`);beep(820,.22);}
+      else if(st<=50){
+        const idx=(SEATS[p.sk].s+st)%52;
+        if(!SAFE.has(idx)) players.forEach((o,oi)=>{if(oi!==cur)o.tok.forEach((os,oi2)=>{if(os>=0&&os<=50&&(SEATS[o.sk].s+os)%52===idx){o.tok[oi2]=-1;bonus=true;ms.cap++;career.c++;saveC();updMS();updCareer();addLog(`💥 ${p.name} captured ${o.name}!`);beep(200,.24,'sawtooth');}});});
+      }
+    }
+    renderTokens();
+    if(p.tok.every(x=>x===56)){
+      over=true; busy=false; career.m++; if(!p.bot && cur===0) career.w++; saveC(); updCareer(); updTurn(); beep(900,.35);
+      document.getElementById('resTitle').textContent=`👑 ${p.name} Wins!`;
+      document.getElementById('resMsg').textContent=`${ms.turn} turns · ${ms.cap} captures · ${ms.six} sixes`;
+      document.getElementById('resModal').classList.remove('hidden'); return;
+    }
+    if(!bonus){cur=(cur+1)%players.length;sixStreak=0;}
+    busy=false; mov=[]; updTurn();
+    if(players[cur].bot||autoRoll) setTimeout(()=>roll(runId),420*cfg.spd);
+  }
+  document.getElementById('btnStart').onclick=start;
+  document.getElementById('btnNew').onclick=start;
+  document.getElementById('resAgain').onclick=start;
+  document.getElementById('resSetup').onclick=()=>{alive++;document.getElementById('resModal').classList.add('hidden');document.getElementById('stageView').classList.add('hidden');document.getElementById('setupView').classList.remove('hidden');};
+  document.getElementById('btnSetup').onclick=()=>{alive++;document.getElementById('stageView').classList.add('hidden');document.getElementById('setupView').classList.remove('hidden');};
+  document.getElementById('btnPause').onclick=()=>{paused=true;document.getElementById('pauseModal').classList.remove('hidden');};
+  document.getElementById('pResume').onclick=()=>{paused=false;document.getElementById('pauseModal').classList.add('hidden');};
+  document.getElementById('pSetup').onclick=()=>{alive++;paused=false;document.getElementById('pauseModal').classList.add('hidden');document.getElementById('stageView').classList.add('hidden');document.getElementById('setupView').classList.remove('hidden');};
+  document.getElementById('btnRules').onclick=()=>document.getElementById('rulesModal').classList.remove('hidden');
+  document.getElementById('rClose').onclick=()=>document.getElementById('rulesModal').classList.add('hidden');
+  document.getElementById('btnSnd').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊':'🔇';};
+  document.getElementById('btnView').onclick=e=>{const is3=document.body.classList.toggle('view-3d');e.target.textContent=is3?'🧊 3D':'📐 2D';};
+  document.getElementById('btnAuto').onclick=e=>{autoRoll=!autoRoll;e.target.textContent=`⚡ Auto: ${autoRoll?'On':'Off'}`;if(autoRoll&&!busy&&!over&&!awaiting&&players.length)roll(alive);};
+  document.getElementById('btnFull').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();};
+  updCareer();
+})();
+</script>
+</body>
+</html>
