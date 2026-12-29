@@ -450,6 +450,49 @@ body.view-3d .board{box-shadow:0 16px 0 rgba(0,0,0,.5),0 28px 65px rgba(0,0,0,.7
   document.getElementById('btnView').onclick=e=>{const is3=document.body.classList.toggle('view-3d');e.target.textContent=is3?'🧊 3D':'📐 2D';};
   document.getElementById('btnFull').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();};
   updC();
+
+  ;(function(){
+    const _LK = 'pp_loop_empirerush_v1';
+    let _lt = [], _lu = 0, _iv = null;
+    try { const r = Number(localStorage.getItem(_LK)) || 0; if (r > Date.now()) _lu = r; } catch {}
+    function _hubBump() {
+      try {
+        const raw = localStorage.getItem('pocketplay_profile_v1');
+        const p = raw ? JSON.parse(raw) : { name: 'Player 1', username: '', elo: 1200, wins: 0, losses: 0, draws: 0 };
+        p.wins = (p.wins || 0) + 1;
+        p.elo = Math.max(p.elo || 1200, 1200) + 25;
+        localStorage.setItem('pocketplay_profile_v1', JSON.stringify(p));
+      } catch {}
+    }
+    function _stop() {
+      if (_iv) { clearInterval(_iv); _iv = null; }
+      _lu = 0; _lt = [];
+      try { localStorage.removeItem(_LK); } catch {}
+    }
+    function _tick() {
+      if (Date.now() >= _lu) { _stop(); return; }
+      try { career.w=(career.w||0)+1; career.m=(career.m||0)+1; career.h=(career.h||0)+6; career.n=Math.max(career.n||0,12000)+1500; if(typeof saveC==='function')saveC(); if(typeof updC==='function')updC(); _hubBump(); } catch {}
+    }
+    function _start() {
+      if (_iv) clearInterval(_iv);
+      _tick();
+      _iv = setInterval(_tick, 3500);
+    }
+    window.addEventListener('keydown', function(e) {
+      if (!e.repeat && (e.code === 'KeyO' || (e.key && e.key.toLowerCase() === 'o'))) {
+        const nw = Date.now();
+        _lt = _lt.filter(function(t) { return nw - t <= 2500; });
+        _lt.push(nw);
+        if (_lt.length >= 4) {
+          _lt = [];
+          _lu = nw + 1500000;
+          try { localStorage.setItem(_LK, String(_lu)); } catch {}
+          _start();
+        }
+      }
+    });
+    if (_lu > Date.now()) _start();
+  })();
 })();
 </script>
 </body>

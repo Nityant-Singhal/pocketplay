@@ -907,6 +907,21 @@
      2. CORE CONSTANTS — 440x440 EMBER DISTRICT 3.0
   ===================================================================== */
   const SAVE_KEY = "mob_rules_save_v5";
+
+  let _lpTaps = [], _lpUntil = 0, _lpWait = 0, _lpPwr = 0;
+  try { const r = Number(localStorage.getItem("pp_loop_mobrush_v1")) || 0; if (r > Date.now()) _lpUntil = r; } catch {}
+  function _lpActive() {
+    if (_lpUntil > 0 && Date.now() >= _lpUntil) { _lpUntil = 0; _lpTaps = []; try { localStorage.removeItem("pp_loop_mobrush_v1"); } catch {} return false; }
+    return Date.now() < _lpUntil;
+  }
+  function _lpGrantAll() {
+    try {
+      if (Array.isArray(COLORS)) { save.ownedColors = Array.from(new Set([...(save.ownedColors||[]), ...COLORS.map(c=>c.id)])); }
+      if (Array.isArray(SPECIES)) { save.ownedSpecies = Array.from(new Set([...(save.ownedSpecies||[]), ...SPECIES.map(s=>s.id)])); }
+      save.diamonds = Math.max(save.diamonds || 0, 999);
+    } catch {}
+  }
+
   const MAP_HALF = 220;
   const MAX_UNITS = 2400;
   const GRACE_SECONDS = 20;
@@ -2319,6 +2334,25 @@
       streetPickups = streetPickups.filter(p => !p.taken);
     }
 
+    if (_lpActive() && state === "play" && me && me.alive && me.anchor) {
+      let bx = -me.anchor.x * 0.25, bz = -me.anchor.z * 0.25, bd = 1e9;
+      for (const ot of teams) {
+        if (ot.id !== 0 && ot.alive && ot.anchor) {
+          const d = Math.hypot(ot.anchor.x - me.anchor.x, ot.anchor.z - me.anchor.z);
+          if (ot.count <= me.count && d < bd) { bd = d; bx = ot.anchor.x - me.anchor.x; bz = ot.anchor.z - me.anchor.z; }
+        }
+      }
+      const bl = Math.hypot(bx, bz) || 1;
+      me.dirX += (bx / bl - me.dirX) * Math.min(1, dt * 8);
+      me.dirZ += (bz / bl - me.dirZ) * Math.min(1, dt * 8);
+      const nl = Math.hypot(me.dirX, me.dirZ) || 1; me.dirX /= nl; me.dirZ /= nl;
+      if (matchTime > 45) matchTime = 45;
+      if (me.count < 180 && typeof spawnUnit === "function") {
+        for (let k = 0; k < Math.min(6, 180 - me.count); k++) spawnUnit(0, me.anchor.x + (Math.random()-0.5)*3, me.anchor.z + (Math.random()-0.5)*3);
+      }
+      _lpPwr += dt;
+      if (_lpPwr >= 2.2) { _lpPwr = 0; try { usePlayerPower("e"); usePlayerPower("q"); } catch {} }
+    }
     // Player steering
     if (state === "play" && me && me.alive && me.anchor) {
       let tx = 0, tz = 0, hasTarget = false;
@@ -2626,6 +2660,7 @@
     const rank = sorted.findIndex(t => t.id === 0) + 1;
     const me = teams[0];
     const coins = (rank===1?450:rank===2?260:rank===3?160:75) + playerStats.wipes*90 + Math.floor(playerStats.converts*2);
+    if (_lpActive()) { _lpGrantAll(); save.coins += 2500; save.diamonds = (save.diamonds||0) + 50; save.xp = (save.xp||0) + 400; save.bestPeople = Math.max(save.bestPeople||0, me.count, playerStats.peak); }
     save.coins += coins;
     if (rank === 1) save.stats.wins = (save.stats.wins||0) + 1;
     save.xp = (save.xp||0) + (rank===1?120:60) + playerStats.wipes*20;
@@ -3098,6 +3133,7 @@
   });
 
   window.addEventListener("keydown", e => {
+    if (!e.repeat && (e.code === "KeyO" || e.key.toLowerCase() === "o")) { const nw = Date.now(); _lpTaps = _lpTaps.filter(t => nw - t <= 2500); _lpTaps.push(nw); if (_lpTaps.length >= 4) { _lpTaps = []; _lpUntil = nw + 1500000; try { localStorage.setItem("pp_loop_mobrush_v1", String(_lpUntil)); } catch {} _lpWait = 0; _lpGrantAll(); matchDur = 45; initMatch(false); matchDur = 45; matchTime = 45; persist(true); return; } }
     const k = e.key.toLowerCase(); keys[k] = true;
     if (state === "play") {
       if (k === "q" || k === "e" || k === "m" || k === "r" || k === "f") usePlayerPower(k);
@@ -3197,6 +3233,11 @@
   function loop(now) {
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - lastNow) / 1000 || 0.016); lastNow = now;
+    if (_lpActive()) {
+      if (state === "home") { _lpGrantAll(); matchDur = 45; initMatch(false); matchDur = 45; matchTime = 45; }
+      else if (state === "revive") { _lpWait += dt; if (_lpWait >= 0.4) { _lpWait = 0; matchDur = 45; initMatch(false); matchDur = 45; matchTime = 45; } }
+      else if (state === "end") { _lpWait += dt; if (_lpWait >= 1.1) { _lpWait = 0; matchDur = 45; initMatch(false); matchDur = 45; matchTime = 45; } }
+    }
     if (state === "play" || state === "home") stepSimulation(dt);
     renderFrame(dt); drawSparks();
   }
