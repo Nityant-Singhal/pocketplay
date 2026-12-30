@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" fill="none" role="img" aria-label="PocketPlay — 8-Game Browser Arcade Hub">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="55%" stop-color="#131C36"/>
+      <stop offset="100%" stop-color="#1A274A"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.2" fill="#94A3B8" fill-opacity="0.16"/>
+    </pattern>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFC107"/>
+      <stop offset="55%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="1200" height="260" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="260" fill="url(#bg)"/>
+    <rect width="1200" height="260" fill="url(#dots)"/>
+    <!-- 8 glowing game tiles mosaic on right -->
+    <g transform="translate(868, 56)">
+      <rect x="0" y="0" width="60" height="60" rx="14" fill="#1E293B" stroke="#FFC107" stroke-opacity="0.65"/>
+      <rect x="74" y="0" width="60" height="60" rx="14" fill="#1E293B" stroke="#00D9FF" stroke-opacity="0.65"/>
+      <rect x="148" y="0" width="60" height="60" rx="14" fill="#1E293B" stroke="#22C55E" stroke-opacity="0.65"/>
+      <rect x="222" y="0" width="60" height="60" rx="14" fill="#1E293B" stroke="#F43F5E" stroke-opacity="0.65"/>
+      <rect x="0" y="74" width="60" height="60" rx="14" fill="#1E293B" stroke="#A855F7" stroke-opacity="0.65"/>
+      <rect x="74" y="74" width="60" height="60" rx="14" fill="#1E293B" stroke="#FB923C" stroke-opacity="0.65"/>
+      <rect x="148" y="74" width="60" height="60" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.65"/>
+      <rect x="222" y="74" width="60" height="60" rx="14" fill="#1E293B" stroke="#FDE047" stroke-opacity="0.65"/>
+      <circle cx="30" cy="30" r="8" fill="#FFC107"/>
+      <rect x="94" y="20" width="20" height="20" rx="4" fill="#00D9FF"/>
+      <polygon points="178,18 192,40 164,40" fill="#22C55E"/>
+      <circle cx="252" cy="30" r="8" fill="#F43F5E"/>
+      <rect x="20" y="94" width="20" height="20" rx="10" fill="#A855F7"/>
+      <polygon points="104,90 118,104 104,118 90,104" fill="#FB923C"/>
+      <circle cx="178" cy="104" r="9" fill="#38BDF8"/>
+      <path d="M 244 96 L 260 112 M 260 96 L 244 112" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- Typography -->
+    <text x="64" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="2.4" fill="#FFC107">ZERO-BUILD 2D &amp; 3D BROWSER ARCADE HUB</text>
+    <text x="64" y="132" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="1.4" fill="#F8FAFC">POCKETPLAY</text>
+    <rect x="64" y="148" width="380" height="3.5" rx="1.75" fill="url(#accent)"/>
+    <text x="64" y="184" font-family="'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#CBD5E1">8 standalone HTML games — open in any browser, zero downloads.</text>
+    <text x="64" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.2" fill="#00D9FF">CHESS  ·  LUDO  ·  TYCOON  ·  MOB RUSH  ·  RUNNER  ·  4-IN-A-ROW</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="19.25" fill="none" stroke="#FFC107" stroke-opacity="0.3" stroke-width="1.5"/>
+</svg>
