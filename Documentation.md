@@ -1,7 +1,7 @@
-# PocketPlay — Complete Application Documentation
+# PocketPlay â€” Complete Application Documentation
 
 > **Built by Nityant Singhal**  
-> **Copyright © 2026 Nityant Singhal. All Rights Reserved.**  
+> **Copyright Â© 2026 Nityant Singhal. All Rights Reserved.**  
 > **Version:** 1.0 (GitHub Pages Launch Edition)  
 > **Tech Stack:** Pure HTML5, CSS3, Vanilla JavaScript (ES6+), Canvas 2D, SVG, WebGL2, Three.js (zero build step)
 
@@ -30,9 +30,9 @@
 
 ## 1. Vision & The 1,000-Save Ambition
 
-**PocketPlay** was created to prove that browser games don't need app stores, gigabyte downloads, forced ads, or slow loading screens. Open one link on a **laptop** or **mobile phone** and instantly jump into 8 polished games—either solo against smart, non-repetitive AI or face-to-face on the same device.
+**PocketPlay** was created to prove that browser games don't need app stores, gigabyte downloads, forced ads, or slow loading screens. Open one link on a **laptop** or **mobile phone** and instantly jump into 8 polished gamesâ€”either solo against smart, non-repetitive bots or face-to-face on the same device.
 
-### 🎯 Our Milestone Goal: **1,000 Saves / Stars**
+### ðŸŽ¯ Our Milestone Goal: **1,000 Saves / Stars**
 This public launch is **Phase 1**. Our ambition is to reach **1,000 saves / GitHub stars / bookmarks** from players and fellow builders around the world. Once we hit **1,000 saves**, we plan to scale PocketPlay into **Phase 2**:
 - Add brand-new games (Reversi, Checkers, Memory Flip, Carrom / Air Hockey, Word Arena)
 - Connect a free cloud backend (**Supabase / Firebase**) for globally unique `@usernames` and cross-device login
@@ -46,7 +46,7 @@ If you enjoy PocketPlay, **star or save the repository** to help unlock Phase 2!
 
 ## 2. Copyright, Cloning & Usage Terms
 
-**Copyright © 2026 Nityant Singhal. All Rights Reserved.**
+**Copyright Â© 2026 Nityant Singhal. All Rights Reserved.**
 
 - Anyone is welcome to **open, play, clone, and explore** this repository for **personal use, learning, and local play**.
 - **Attribution & Ownership:** Original code, game concepts, branding (**PocketPlay**), and credits (**Built by Nityant Singhal**) remain the intellectual property of **Nityant Singhal**.
@@ -60,23 +60,23 @@ PocketPlay uses a **zero-build, static architecture** so it runs straight off di
 
 ```text
 pocket-games-hub/
-├── index.html              # Main PocketPlay launcher UI & modals
-├── styles.css              # Complete design system, 5 themes, 2D/3D styles, animations
-├── README.md               # Quick-start overview & GitHub Pages steps
-├── Documentation.md        # This complete technical & feature manual
-├── js/
-│   ├── intros.js           # Custom animated SVG banner art for all 10 screens
-│   ├── core.js             # Launcher engine: themes, profile, rules, modals, routing
-│   └── embedded.js         # Registers all 8 standalone games (hasOwnChrome: true)
-└── games/                  # ALL 8 standalone single-file HTML games live here
-    ├── mob-rush.html       # ~172 KB — Three.js 3D crowd action game (v3.0)
-    ├── iron-gambit.html    # ~49 KB  — Grandmaster Chess (Alpha-Beta, Opening Book, Puzzles)
-    ├── crown-clash.html    # ~39 KB  — Tactical Ludo (10 colors, 8 boards, Power Ludo)
-    ├── empire-rush.html    # ~36 KB  — City Tycoon (2–6P, Deeds, Houses/Hotels, Mortgage)
-    ├── venom-ascent.html   # ~31 KB  — Snake & Ladder (Random boards, Mystery Shields)
-    ├── gravity-drop.html   # ~29 KB  — Four in a Row (7×6 & 8×7, Hint, Undo, 5-tier AI)
-    ├── dune-sprint.html    # ~27 KB  — Endless Runner (Double Jump, 4 Powerups, Achievements)
-    └── neon-grid.html      # ~27 KB  — Ultimate Tic Tac Toe (3×3, 4×4, 5×5 Pro)
+â”œâ”€â”€ index.html              # Main PocketPlay launcher UI & modals
+â”œâ”€â”€ styles.css              # Complete design system, 5 themes, 2D/3D styles, animations
+â”œâ”€â”€ README.md               # Quick-start overview & GitHub Pages steps
+â”œâ”€â”€ Documentation.md        # This complete technical & feature manual
+â”œâ”€â”€ js/
+â”‚   â”œâ”€â”€ intros.js           # Custom animated SVG banner art for all 10 screens
+â”‚   â”œâ”€â”€ core.js             # Launcher engine: themes, profile, rules, modals, routing
+â”‚   â””â”€â”€ embedded.js         # Registers all 8 standalone games (hasOwnChrome: true)
+â””â”€â”€ games/                  # ALL 8 standalone single-file HTML games live here
+    â”œâ”€â”€ mob-rush.html       # ~172 KB â€” Three.js 3D crowd action game (v3.0)
+    â”œâ”€â”€ iron-gambit.html    # ~49 KB  â€” Grandmaster Chess (Alpha-Beta, Opening Book, Puzzles)
+    â”œâ”€â”€ crown-clash.html    # ~39 KB  â€” Tactical Ludo (10 colors, 8 boards, Power Ludo)
+    â”œâ”€â”€ empire-rush.html    # ~36 KB  â€” City Tycoon (2â€“6P, Deeds, Houses/Hotels, Mortgage)
+    â”œâ”€â”€ venom-ascent.html   # ~31 KB  â€” Snake & Ladder (Random boards, Mystery Shields)
+    â”œâ”€â”€ gravity-drop.html   # ~29 KB  â€” Four in a Row (7Ã—6 & 8Ã—7, Hint, Undo, 5-tier bots)
+    â”œâ”€â”€ dune-sprint.html    # ~27 KB  â€” Endless Runner (Double Jump, 4 Powerups, Achievements)
+    â””â”€â”€ neon-grid.html      # ~27 KB  â€” Ultimate Tic Tac Toe (3Ã—3, 4Ã—4, 5Ã—5 Pro)
 ```
 
 > **Note on legacy files:** Older modular prototypes (`js/chess.js`, `js/connect4.js`, `js/dino.js`, `js/ludo.js`, `js/monopoly.js`, `js/snakes.js`, `js/tictactoe.js`) are no longer loaded by `index.html` and may be safely deleted when cleaning the repo. **Never delete** `js/intros.js`, `js/core.js`, or `js/embedded.js`.
@@ -87,18 +87,18 @@ pocket-games-hub/
 
 | Feature | Details |
 |---|---|
-| **Two-Phase Cinematic Intro** | Dark obsidian crest reveal (`BUILT BY NITYANT SINGHAL`) → animated hero stage, rising ember `<canvas>`, strobe glow, diagonal gold/cyan glint sweep, feature pills, progress bar, **PRO TIP**, and instant `SKIP →`. |
-| **Spotlight Hero Banner** | Featured launcher section with one-click **`🔥 Launch Mob Rush`**, **`♟ Play Iron Gambit`**, **`About Creator`**, and live stats (`8 Games`, `60+ Board Themes`, `5 AI Tiers`, `2–6P Local Play`). |
+| **Two-Phase Cinematic Intro** | Dark obsidian crest reveal (`BUILT BY NITYANT SINGHAL`) â†’ animated hero stage, rising ember `<canvas>`, strobe glow, diagonal gold/cyan glint sweep, feature pills, progress bar, **PRO TIP**, and instant `SKIP â†’`. |
+| **Spotlight Hero Banner** | Featured launcher section with one-click **`ðŸ”¥ Launch Mob Rush`**, **`â™Ÿ Play Iron Gambit`**, **`About Creator`**, and live stats (`8 Games`, `60+ Board Themes`, `5 Bot Tiers`, `2â€“6P Local Play`). |
 | **Category Filter Bar** | Instant filtering: `All Games`, `3D Action`, `Strategy`, `Board & Party`, `Quick Arcade`. |
 | **Illustrated Game Cards** | Each card features bespoke inline SVG artwork, bold studio title, classic subtitle, player tag, feature chips, and a dedicated **`?`** quick-rules button. |
-| **Zero Duplicate Controls** | Every standalone game declares `hasOwnChrome: true`. When launched, PocketPlay hides its own topbar, `Pause`, `Rules`, `Setup`, and `Turn` bars so each game occupies `100vw × 100dvh` with **only one** floating `← Hub` / `↗ Full Tab` pill and **only its own native Pause button**. |
+| **Zero Duplicate Controls** | Every standalone game declares `hasOwnChrome: true`. When launched, PocketPlay hides its own topbar, `Pause`, `Rules`, `Setup`, and `Turn` bars so each game occupies `100vw Ã— 100dvh` with **only one** floating `â† Hub` / `â†— Full Tab` pill and **only its own native Pause button**. |
 | **Automatic Device Detection** | Detects mobile/touch vs. laptop/desktop and adjusts default hints accordingly (vs. smart bot on laptop; face-to-face same device on mobile). |
 | **UI Themes & 2D/3D Toggle** | 5 global hub color combinations (`Midnight`, `Emerald`, `Sunset`, `Royal`, `Cyber`) plus global **Flat 2D / Tactile 3D** view style toggle. |
-| **Profile & Unique `@username`** | First-time visitor setup with Display Name and Instagram/Twitter-style username validation (`3–30` chars, letters/numbers/`.`/`_`, no leading/trailing/double dots). Local registry prevents duplicate usernames in the same browser. *(Note: OTP/email recovery was intentionally removed.)* |
+| **Profile & Unique `@username`** | First-time visitor setup with Display Name and Instagram/Twitter-style username validation (`3â€“30` chars, letters/numbers/`.`/`_`, no leading/trailing/double dots). Local registry prevents duplicate usernames in the same browser. *(Note: OTP/email recovery was intentionally removed.)* |
 | **Online Lobby / Room Codes** | Generates/validates 6-character Room Codes in the UI, ready for future WebRTC / Supabase real-time sync. |
 | **About Creator Modal** | Dedicated showcase featuring **Nityant Singhal** (*Mob Rush* & PocketPlay creator). |
-| **Fullscreen, Sound & Exit Safety** | One-click Fullscreen toggle (`⛶`), global audio mute (`🔊`/`🔇`), and double-confirm **Exit** modal (`Keep Playing` / `Yes, Exit`) to prevent accidental game loss. |
-| **Web Audio Synth SFX** | Zero external audio files required—procedural clicks, dice rattles, captures, climbs, slides, jumps, coins, checks, and victory fanfares generated via Web Audio API. |
+| **Fullscreen, Sound & Exit Safety** | One-click Fullscreen toggle (`â›¶`), global audio mute (`ðŸ”Š`/`ðŸ”‡`), and double-confirm **Exit** modal (`Keep Playing` / `Yes, Exit`) to prevent accidental game loss. |
+| **Web Audio Synth SFX** | Zero external audio files requiredâ€”procedural clicks, dice rattles, captures, climbs, slides, jumps, coins, checks, and victory fanfares generated via Web Audio API. |
 
 ---
 
@@ -118,15 +118,15 @@ pocket-games-hub/
 - **File:** `games/iron-gambit.html` (~49 KB)
 - **Modes:** Vs Alpha-Beta Bot | 2P Same Device | **6 Tactical Puzzles**
 - **Play As:** White / Black / Random
-- **AI Engine:** Full **Alpha-Beta Negamax** with **Piece-Square Tables** (all 6 piece types), **MVV-LVA move ordering**, checkmate-distance scoring, **5 Elo tiers (`600`, `950`, `1250`, `1550`, `1900`)**, and **realistic human-like think time** so players can also win on clock!
+- **Chess Engine:** Full **Alpha-Beta Negamax** with **Piece-Square Tables** (all 6 piece types), **MVV-LVA move ordering**, checkmate-distance scoring, **5 Elo tiers (`600`, `950`, `1250`, `1550`, `1900`)**, and **realistic human-like think time** so players can also win on clock!
 - **Rules & Features:**
   - Complete legal chess: castling (kingside & queenside), en passant, pawn promotion modal, check, checkmate, stalemate, 50-move rule
-  - **Live Opening Book detection:** Italian Game, Ruy Lopez, Scotch Game, Sicilian, French, Caro-Kann, Scandinavian, King’s Gambit, Queen’s Gambit, King’s Indian, London System, English, Réti
+  - **Live Opening Book detection:** Italian Game, Ruy Lopez, Scotch Game, Sicilian, French, Caro-Kann, Scandinavian, Kingâ€™s Gambit, Queenâ€™s Gambit, Kingâ€™s Indian, London System, English, RÃ©ti
   - **Live Evaluation Bar** (animated White vs. Black positional advantage bar)
   - **9 Board & Piece Themes + `Random`:** Tournament Green, Walnut Wood, Ocean Blue, Slate Glass, Coral Rose, Marble Ivory, Royal Purple, Obsidian Gold, Cyber Mint
   - **Time Controls:** `No Limit`, `1m`, `2m`, `3m`, `5m`, `10m`, `15m`, `30m`, `1h`, `2h` + **Increment** (`+0s` to `+10s`) with low-time red alert
   - **Tools:** `2D/3D` toggle, `Hint` (highlights from & to squares), `Undo`, `Flip`, **Captured pieces + `+N` material advantage**, **SAN Move History**, **Copy PGN**, **Download `.pgn`**, **Offer Draw**, **Resign**
-  - **6 Built-in Puzzles:** Scholar’s Mate, Back Rank Strike, Queen Ladder, Smothered Knight, Corner Squeeze, Rook Finale
+  - **6 Built-in Puzzles:** Scholarâ€™s Mate, Back Rank Strike, Queen Ladder, Smothered Knight, Corner Squeeze, Rook Finale
   - **Saved Career:** Elo Rating (starts at 1200, K=32), Wins, Losses, Draws, Puzzles Solved.
 
 ### 5.4 Crown Clash *(Tactical Ludo)*
@@ -136,55 +136,55 @@ pocket-games-hub/
 - **Rules Presets:**
   - **Classic:** Roll 6 to exit yard; triple-6 forfeits turn
   - **Quick Sprint:** Start with 1 goti already out on the board
-  - **⚡ Power Ludo:** Mystery lightning tiles grant `+2` / `+3` surge or a Bonus Roll
+  - **âš¡ Power Ludo:** Mystery lightning tiles grant `+2` / `+3` surge or a Bonus Roll
 - **Customization:**
   - **10 Goti Colors:** Royal Blue, Crimson, Emerald, Gold, Amethyst, Coral, Hot Pink, Teal, Indigo, Lime
   - **8 Board Themes + `Random`:** Classic Cream, Royal Gold, Midnight Slate, Warm Wood, Mint Garden, Sunset Velvet, Arctic Frost, Candy Pop
   - **5 Board Patterns + `Random`:** Smooth, Diamonds, Polka Dots, Chevrons, Woven Grid
   - **2D/3D Toggle**, Custom Player Names, Bot Speed (`Normal` / `Fast` / `Turbo`), Auto-Roll
-- **Analytics & AI:** Tactical bot evaluates captures, safe stars, home entry & yard exits across 5 difficulty tiers; live `%` race progress bars, capture/event feed, match counters, and persistent Career Records.
+- **Analytics & Bots:** Tactical bot evaluates captures, safe stars, home entry & yard exits across 5 difficulty tiers; live `%` race progress bars, capture/event feed, match counters, and persistent Career Records.
 
 ### 5.5 Empire Rush *(City Tycoon)*
 - **File:** `games/empire-rush.html` (~36 KB)
-- **Players:** 2–6 (Vs Smart Bots or Same Device)
+- **Players:** 2â€“6 (Vs Smart Bots or Same Device)
 - **Starting Cash:** `$1000` (Fast), `$1500` (Classic), `$2200` (Billionaire)
 - **Core Economy:**
   - 32-space Indian-city board (Jaipur, Pune, Goa, Surat, Kochi, Lucknow, Indore, Nagpur, Bhopal, Kolkata, Chennai, Hyderabad, Ahmedabad, Bengaluru, Delhi, Noida, Mumbai + 4 Railways, Tax, Chance, Community Chest, GO, Jail, Free Parking)
-  - **2-Dice Roll with Doubles Bonus** (3 doubles in a row → straight to Jail!)
+  - **2-Dice Roll with Doubles Bonus** (3 doubles in a row â†’ straight to Jail!)
   - **Interactive Deed Cards:** Tap ANY city on the board to view price, base rent, upgraded rent, mortgage value, and owner
-  - **Build Houses (`🏠` Lv 1–4) & Hotels (`🏨` Lv 5)** for multiplied rent
+  - **Build Houses (`ðŸ ` Lv 1â€“4) & Hotels (`ðŸ¨` Lv 5)** for multiplied rent
   - **Mortgage / Unmortgage** properties for emergency cash
   - **Jail Bail (`$50`)** or skip 1 turn
   - **8 Board Themes + `Random`**, `2D/3D` toggle, Custom Player Names
-  - **Analytics:** Live Net Worth Leaderboard (Cash + Deeds + Houses − Mortgages), Transaction Ledger, and saved Career Vault (`Wins`, `Matches`, `Best Net Worth`, `Deeds Built`).
+  - **Analytics:** Live Net Worth Leaderboard (Cash + Deeds + Houses âˆ’ Mortgages), Transaction Ledger, and saved Career Vault (`Wins`, `Matches`, `Best Net Worth`, `Deeds Built`).
 
 ### 5.6 Venom Ascent *(Snake & Ladder)*
 - **File:** `games/venom-ascent.html` (~31 KB)
-- **Players:** 2–4 (Vs Bots or Same Device)
+- **Players:** 2â€“4 (Vs Bots or Same Device)
 - **Dynamic Board Generator:** Builds a **fresh, balanced, non-overlapping random layout** every single match.
 - **3 Hazard Presets:** `Easy` (10 Ladders / 5 Snakes), `Balanced` (8 / 8), `Chaos` (6 Ladders / 11 Snakes!)
-- **Mystery Tiles (`⭐`):** 4 random bonus tiles per match grant **Venom Shield (`🛡️` — blocks next snake bite)**, **+3 Jump**, or **Bonus Roll**.
+- **Mystery Tiles (`â­`):** 4 random bonus tiles per match grant **Venom Shield (`ðŸ›¡ï¸` â€” blocks next snake bite)**, **+3 Jump**, or **Bonus Roll**.
 - **Rules & Features:** Exact Roll to 100 vs. Easy Finish toggle, Corner Dice docks, **8 Board Themes + `Random`**, `2D/3D` toggle, Custom Names, Auto-Roll, Roll Speed (`Normal`/`Fast`/`Turbo`), race progress bars, live event feed, and saved Career Records.
 
 ### 5.7 Gravity Drop *(Four in a Row)*
 - **File:** `games/gravity-drop.html` (~29 KB)
-- **Modes:** Classic `7×6` | Giant `8×7` | Vs Smart Bot | 2P Same Device
+- **Modes:** Classic `7Ã—6` | Giant `8Ã—7` | Vs Smart Bot | 2P Same Device
 - **Customization:** **4 Disc Color Pairs** (Gold/Red, Cyan/Pink, Lime/Violet, Amber/Ice), **8 Board Themes + `Random`**, `2D/3D` toggle, Custom Player Names
-- **AI & Tools:** 5-tier threat/lookahead AI, hover column preview disc, animated gravity drop, winning 4-disc highlight beam, **Hint**, **Undo**, Move History, and persistent win streaks.
+- **Engine & Tools:** 5-tier threat/lookahead bot, hover column preview disc, animated gravity drop, winning 4-disc highlight beam, **Hint**, **Undo**, Move History, and persistent win streaks.
 
 ### 5.8 Dune Sprint *(Endless Runner)*
 - **File:** `games/dune-sprint.html` (~27 KB)
 - **Speeds:** Chill | Normal | Turbo
 - **Worlds:** **8 World Themes + `Random`** (Sunny Desert, Neon Night, Candy Skies, Arctic Snow, Jungle Dawn, Sunset Canyon, Retro Slate, Cyber Grid)
 - **Gameplay:** **Double Jump** (tap Jump twice in mid-air), duck under flying birds, parallax mountains, dynamic day/night cycle, dust/particle bursts
-- **4 Powerups:** `🛡️ Shield` (blocks 1 hit), `🧲 Coin Magnet`, `⚡ 2× Score`, `🐢 Slow-Mo`
+- **4 Powerups:** `ðŸ›¡ï¸ Shield` (blocks 1 hit), `ðŸ§² Coin Magnet`, `âš¡ 2Ã— Score`, `ðŸ¢ Slow-Mo`
 - **Progression:** Collectible golden **Coins**, **6 Unlockable Achievements**, **Top 5 Runs Leaderboard**, lifetime Coins & High Score saved automatically.
 
 ### 5.9 Neon Grid *(Ultimate Tic Tac Toe)*
 - **File:** `games/neon-grid.html` (~27 KB)
-- **Modes:** `3×3 Classic` (3 in row) | `4×4 Extended` (4 in row) | `5×5 Pro` (4 in row)
-- **Customization:** **4 Mark Styles** (`X/O`, `⚔/🛡`, `🔥/❄`, `★/◆`), **8 Board Themes + `Random`**, `2D/3D` toggle, Custom Names
-- **AI & Tools:** Alpha-beta minimax for `3×3` + fork/threat heuristic for `4×4` & `5×5` across 5 tiers, **Hint**, **Undo**, Move History, and persistent Career Records & Streaks.
+- **Modes:** `3Ã—3 Classic` (3 in row) | `4Ã—4 Extended` (4 in row) | `5Ã—5 Pro` (4 in row)
+- **Customization:** **4 Mark Styles** (`X/O`, `âš”/ðŸ›¡`, `ðŸ”¥/â„`, `â˜…/â—†`), **8 Board Themes + `Random`**, `2D/3D` toggle, Custom Names
+- **Engine & Tools:** Alpha-beta minimax for `3Ã—3` + fork/threat heuristic for `4Ã—4` & `5Ã—5` across 5 tiers, **Hint**, **Undo**, Move History, and persistent Career Records & Streaks.
 
 ---
 
@@ -215,7 +215,7 @@ git clone https://github.com/<your-username>/pocketplay.git
 cd pocketplay
 ```
 
-Then simply **double-click `index.html`** to open the full PocketPlay hub in any modern browser—**no `npm install`, no build step, no server required!**  
+Then simply **double-click `index.html`** to open the full PocketPlay hub in any modern browserâ€”**no `npm install`, no build step, no server required!**  
 You can also double-click any individual file inside `games/` (e.g., `games/iron-gambit.html`) to launch that game directly.
 
 ---
@@ -241,5 +241,5 @@ Once PocketPlay reaches **1,000 saves / stars**, planned Phase 2 upgrades includ
 
 ---
 
-*PocketPlay — Built by **Nityant Singhal** · © 2026 All Rights Reserved.*  
-*GitHub: [github.com/Nityant-Singhal](https://github.com/Nityant-Singhal) · Instagram: [@nityant.singhal](https://www.instagram.com/nityant.singhal/?hl=en)*
+*PocketPlay â€” Built by **Nityant Singhal** Â· Â© 2026 All Rights Reserved.*  
+*GitHub: [github.com/Nityant-Singhal](https://github.com/Nityant-Singhal) Â· Instagram: [@nityant.singhal](https://www.instagram.com/nityant.singhal/?hl=en)*
